@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Dashboard | BetterResults by BetterSchool</title>
+
+<meta name="description" content="BetterResults by BetterSchool. Simple Result Processing. Better School Performance. Manage your students' marks and generate professional academic reports with ease.">
+<meta name="theme-color" content="#102b55">
+<meta name="application-name" content="BetterResults">
+<meta name="apple-mobile-web-app-title" content="BetterResults">
+<meta name="mobile-web-app-capable" content="yes">
+
+<!-- Open Graph / Twitter (add absolute og:url and og:image once the live URLs are confirmed) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BetterResults">
+<meta property="og:title" content="Teacher Dashboard | BetterResults by BetterSchool">
+<meta property="og:description" content="Simple Result Processing. Better School Performance.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Teacher Dashboard | BetterResults by BetterSchool">
+<meta name="twitter:description" content="Simple Result Processing. Better School Performance.">
+
+<!-- <link rel="canonical" href="https://YOUR-LIVE-URL/Better-result.html"> -->
+
+<link rel="icon" href="11.jpg">
+<link rel="apple-touch-icon" href="11.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="Better-result.css">
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "BetterResults",
+    "description": "Simple Result Processing. Better School Performance.",
+    "applicationCategory": "EducationalApplication",
+    "provider": {
+        "@type": "Organization",
+        "name": "BetterSchool"
+    }
+}
+</script>
+</head>
+<body>
+
+<a href="#dashboard" class="skip-link">Skip to main content</a>
+
+<div class="app-container">
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar" id="sidebar" aria-label="Sidebar">
+
+    <div class="brand">
+        <img src="11.jpg" alt="BetterSchool logo" class="brand-logo-img">
+        <div class="brand-text">
+            <h2>BetterResults</h2>
+            <span>by <b class="school-name">BetterSchool</b></span>
+        </div>
+    </div>
+
+    <div class="sidebar-label" id="menuLabelMain">MAIN MENU</div>
+
+    <nav class="sidebar-nav" aria-labelledby="menuLabelMain">
+        <a href="Better-result.html" class="nav-link active" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span><span>Dashboard</span></a>
+        <a href="students.html" class="nav-link"><span class="nav-icon" aria-hidden="true">♙</span><span>My Students</span></a>
+        <a href="mark-entry.html" class="nav-link"><span class="nav-icon" aria-hidden="true">✎</span><span>Marks Entry</span></a>
+        <a href="process-result.html" class="nav-link"><span class="nav-icon" aria-hidden="true">▤</span><span>Result Processing</span></a>
+        <a href="report-card.html" class="nav-link"><span class="nav-icon" aria-hidden="true">▧</span><span>Reports</span></a>
+        <a href="broadsheet.html" class="nav-link"><span class="nav-icon" aria-hidden="true">▦</span><span>Broadsheet</span></a>
+    </nav>
+
+    <div class="sidebar-label" id="menuLabelPrefs">PREFERENCES</div>
+
+    <nav class="sidebar-nav" aria-labelledby="menuLabelPrefs">
+        <a href="#help" class="nav-link"><span class="nav-icon" aria-hidden="true">?</span><span>Help &amp; Support</span></a>
+        <a href="setting.html" class="nav-link"><span class="nav-icon" aria-hidden="true">⚙</span><span>Settings</span></a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <div class="session-card">
+            <span>Academic Session</span>
+            <strong>2026/2027</strong>
+            <small>First Term</small>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="avatar" aria-hidden="true">NI</div>
+            <div>
+                <strong>Nasiru Ibrahim</strong>
+                <small>Class Master</small>
+            </div>
+        </div>
+    </div>
+
+</aside>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="main-content" id="dashboard">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+
+        <div class="mobile-brand">
+            <img src="11.jpg" alt="" class="brand-logo-img">
+            <strong>BetterResults</strong>
+        </div>
+
+        <div class="topbar-left">
+            <span class="breadcrumb">Teacher Workspace</span>
+        </div>
+
+        <div class="topbar-right">
+
+            <!-- Notifications -->
+            <div class="dropdown-wrapper">
+                <button type="button" class="icon-button" id="notificationBtn" aria-label="Notifications" aria-haspopup="true" aria-expanded="false" aria-controls="notificationDropdown">
+                    <span aria-hidden="true">♧</span>
+                    <i class="notification-dot" aria-hidden="true"></i>
+                </button>
+
+                <div class="dropdown notification-dropdown" id="notificationDropdown" role="group" aria-label="Notifications">
+                    <h3>Notifications</h3>
+
+                    <div class="notification-item">
+                        <span class="notification-indicator" aria-hidden="true"></span>
+                        <div>
+                            <strong>Marks submission reminder</strong>
+                            <small>Complete your pending marks.</small>
+                        </div>
+                    </div>
+
+                    <div class="notification-item">
+                        <span class="notification-indicator green" aria-hidden="true"></span>
+                        <div>
+                            <strong>Academic session active</strong>
+                            <small>2026/2027 First Term.</small>
+                        </div>
+                    </div>
+
+                    <div class="notification-item">
+                        <span class="notification-indicator blue" aria-hidden="true"></span>
+                        <div>
+                            <strong>Welcome to BetterResults</strong>
+                            <small>Your workspace is ready.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile -->
+            <div class="dropdown-wrapper">
+                <button type="button" class="profile-button" id="profileBtn" aria-haspopup="true" aria-expanded="false" aria-controls="profileDropdown">
+                    <div class="avatar" aria-hidden="true">NI</div>
+                    <div class="profile-details">
+                        <strong>Nasiru Ibrahim</strong>
+                        <small>Class Master</small>
+                    </div>
+                    <span class="chevron" aria-hidden="true">⌄</span>
+                </button>
+
+                <div class="dropdown profile-dropdown" id="profileDropdown" role="group" aria-label="Profile menu">
+                    <a href="#profile">My Profile</a>
+                    <a href="setting.html">Settings</a>
+                    <button type="button" id="logoutBtn">Logout</button>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- ===== PAGE CONTENT ===== -->
+    <div class="page-content">
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section" aria-labelledby="welcomeHeading" data-reveal="fade-up">
+            <div>
+                <div class="welcome-label">TEACHER DASHBOARD</div>
+                <h1 id="welcomeHeading">Welcome, Nasiru Ibrahim!</h1>
+                <h2>Your Result Processing Workspace.</h2>
+                <p>Manage your students' marks and generate professional academic reports with ease.</p>
+                <div class="welcome-meta">
+                    <span><span aria-hidden="true">◷</span> 2026/2027 Academic Session</span>
+                    <span aria-hidden="true">•</span>
+                    <span>First Term</span>
+                </div>
+            </div>
+
+            <div class="welcome-illustration" aria-hidden="true">
+                <div class="illustration-icon">▤</div>
+                <span>Simple Result Processing</span>
+            </div>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="section-block" aria-labelledby="overviewHeading" data-reveal="fade-up">
+            <div class="section-heading">
+                <div>
+                    <h2 id="overviewHeading">My Overview</h2>
+                    <p>A quick look at your academic activities.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <a href="#classes" class="stat-card" data-reveal="fade-up" data-reveal-delay="1">
+                    <div class="stat-top"><span>My Classes</span><div class="stat-icon blue" aria-hidden="true">▤</div></div>
+                    <h3 data-count="4">4</h3>
+                    <small>Assigned classes</small>
+                </a>
+
+                <a href="#students" class="stat-card" data-reveal="fade-up" data-reveal-delay="2">
+                    <div class="stat-top"><span>Total Students</span><div class="stat-icon purple" aria-hidden="true">♙</div></div>
+                    <h3 data-count="186">186</h3>
+                    <small>Across my classes</small>
+                </a>
+
+                <a href="#reports" class="stat-card" data-reveal="fade-up" data-reveal-delay="3">
+                    <div class="stat-top"><span>Results Processed</span><div class="stat-icon green" aria-hidden="true">✓</div></div>
+                    <h3 data-count="2">2</h3>
+                    <small>Classes completed</small>
+                </a>
+
+                <a href="#processing" class="stat-card" data-reveal="fade-up" data-reveal-delay="4">
+                    <div class="stat-top"><span>Pending Results</span><div class="stat-icon orange" aria-hidden="true">◷</div></div>
+                    <h3 data-count="2">2</h3>
+                    <small>Classes remaining</small>
+                </a>
+            </div>
+        </section>
+
+        <!-- QUICK ACTIONS -->
+        <section class="section-block" aria-labelledby="actionsHeading" data-reveal="fade-up">
+            <div class="section-heading">
+                <div>
+                    <h2 id="actionsHeading">Quick Actions</h2>
+                    <p>What would you like to do today?</p>
+                </div>
+            </div>
+
+            <div class="actions-grid">
+                <a href="academic-setup.html" class="action-card" data-reveal="fade-up" data-reveal-delay="1">
+                    <div class="action-icon blue-bg" aria-hidden="true">＋</div>
+                    <h3>Create Result Sheet</h3>
+                    <p>Create a new subject result sheet.</p>
+                    <span class="action-arrow" aria-hidden="true">→</span>
+                </a>
+
+                <a href="students.html" class="action-card" data-reveal="fade-up" data-reveal-delay="2">
+                    <div class="action-icon purple-bg" aria-hidden="true">♙</div>
+                    <h3>Add Students</h3>
+                    <p>Register students in your class.</p>
+                    <span class="action-arrow" aria-hidden="true">→</span>
+                </a>
+
+                <a href="mark-entry.html" class="action-card" data-reveal="fade-up" data-reveal-delay="3">
+                    <div class="action-icon orange-bg" aria-hidden="true">✎</div>
+                    <h3>Enter Students' Marks</h3>
+                    <p>Record students' assessment scores.</p>
+                    <span class="action-arrow" aria-hidden="true">→</span>
+                </a>
+
+                <a href="process-result.html" class="action-card" data-reveal="fade-up" data-reveal-delay="4">
+                    <div class="action-icon green-bg" aria-hidden="true">⚙</div>
+                    <h3>Process Results</h3>
+                    <p>Calculate grades and positions.</p>
+                    <span class="action-arrow" aria-hidden="true">→</span>
+                </a>
+
+                <a href="report-card.html" class="action-card" data-reveal="fade-up" data-reveal-delay="5">
+                    <div class="action-icon red-bg" aria-hidden="true">▧</div>
+                    <h3>Generate Report Cards</h3>
+                    <p>Create professional student reports.</p>
+                    <span class="action-arrow" aria-hidden="true">→</span>
+                </a>
+
+                <a href="broadsheet.html" class="action-card" data-reveal="fade-up" data-reveal-delay="6">
+                    <div class="action-icon navy-bg" aria-hidden="true">▦</div>
+                    <h3>View Broadsheet</h3>
+                    <p>Review class academic performance.</p>
+                    <span class="action-arrow" aria-hidden="true">→</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- LOWER DASHBOARD -->
+        <section class="dashboard-lower" aria-label="Recent activities and performance">
+
+            <!-- RECENT ACTIVITIES -->
+            <article class="content-card activities-card" aria-labelledby="activitiesHeading" data-reveal="fade-up" data-reveal-delay="1">
+                <div class="card-heading">
+                    <div>
+                        <h2 id="activitiesHeading">Recent Activities</h2>
+                        <p>Your latest academic activities.</p>
+                    </div>
+                    <a href="#activities">View all</a>
+                </div>
+
+                <div class="activity-list" role="list">
+                    <div class="activity-item" role="listitem">
+                        <div class="activity-icon green-bg" aria-hidden="true">＋</div>
+                        <div class="activity-details">
+                            <strong>Student added</strong>
+                            <p>Ahmad Musa was added to JSS 2A.</p>
+                            <small>Today, 10:30 AM</small>
+                        </div>
+                        <span class="activity-status success">Completed</span>
+                    </div>
+
+                    <div class="activity-item" role="listitem">
+                        <div class="activity-icon blue-bg" aria-hidden="true">✎</div>
+                        <div class="activity-details">
+                            <strong>Marks entered</strong>
+                            <p>Mathematics marks for JSS 2A.</p>
+                            <small>Today, 9:15 AM</small>
+                        </div>
+                        <span class="activity-status success">Saved</span>
+                    </div>
+
+                    <div class="activity-item" role="listitem">
+                        <div class="activity-icon purple-bg" aria-hidden="true">✓</div>
+                        <div class="activity-details">
+                            <strong>Results processed</strong>
+                            <p>JSS 1A First Term results.</p>
+                            <small>Yesterday, 3:45 PM</small>
+                        </div>
+                        <span class="activity-status success">Completed</span>
+                    </div>
+
+                    <div class="activity-item" role="listitem">
+                        <div class="activity-icon orange-bg" aria-hidden="true">▧</div>
+                        <div class="activity-details">
+                            <strong>Report generated</strong>
+                            <p>JSS 1A student report cards.</p>
+                            <small>Yesterday, 2:20 PM</small>
+                        </div>
+                        <span class="activity-status success">Generated</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- PERFORMANCE OVERVIEW -->
+            <article class="content-card performance-card" aria-labelledby="performanceHeading" data-reveal="fade-up" data-reveal-delay="2">
+                <div class="card-heading">
+                    <div>
+                        <h2 id="performanceHeading">Performance Overview</h2>
+                        <p>Average class performance.</p>
+                    </div>
+                    <span class="period-badge">First Term</span>
+                </div>
+
+                <div class="performance-summary">
+                    <div>
+                        <h3 data-count="76.5" data-suffix="%">76.5%</h3>
+                        <small>Overall average</small>
+                    </div>
+                    <span class="performance-growth">↑ 5.2%</span>
+                </div>
+
+                <div class="chart-container" role="img" aria-label="Bar chart of average performance: JSS 1A 72%, JSS 1B 85%, JSS 2A 65%, JSS 2B 84%.">
+                    <div class="chart-y-labels">
+                        <span>100%</span>
+                        <span>75%</span>
+                        <span>50%</span>
+                        <span>25%</span>
+                        <span>0%</span>
+                    </div>
+
+                    <div class="chart-area">
+                        <div class="chart-grid-lines">
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </div>
+
+                        <div class="chart-bars">
+                            <div class="chart-column">
+                                <div class="bar" style="height:72%" data-animate="bar" data-value="72"></div>
+                                <small>JSS 1A</small>
+                            </div>
+                            <div class="chart-column">
+                                <div class="bar" style="height:85%" data-animate="bar" data-value="85"></div>
+                                <small>JSS 1B</small>
+                            </div>
+                            <div class="chart-column">
+                                <div class="bar" style="height:65%" data-animate="bar" data-value="65"></div>
+                                <small>JSS 2A</small>
+                            </div>
+                            <div class="chart-column">
+                                <div class="bar" style="height:84%" data-animate="bar" data-value="84"></div>
+                                <small>JSS 2B</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-legend">
+                    <span class="legend-dot" aria-hidden="true"></span>
+                    Average performance
+                </div>
+            </article>
+
+        </section>
+
+        <!-- QUICK HELP -->
+        <section class="help-section" id="help" aria-labelledby="helpHeading" data-reveal="fade-up">
+            <div class="help-icon" aria-hidden="true">?</div>
+
+            <div class="help-content">
+                <h3 id="helpHeading">Need help using BetterResults?</h3>
+                <p>Learn how to enter marks, process results and generate professional report cards. We are here to help.</p>
+            </div>
+
+            <div class="help-actions">
+                <a href="#tutorials" class="help-button">View User Guide →</a>
+                <a href="https://wa.me/2349077071256" target="_blank" rel="noopener noreferrer" class="support-button" aria-label="Contact Support (opens in a new tab)">Contact Support</a>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p>© 2026 BetterResults. A Sub-service of BetterSchool.</p>
+            <span>Simple Result Processing. Better School Performance.</span>
+        </footer>
+
+    </div>
+</main>
+
+</div>
+
+<!-- ===== MOBILE BOTTOM NAVIGATION ===== -->
+<nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+    <a href="Better-result.html" class="bottom-nav-link active" aria-current="page"><span aria-hidden="true">⌂</span><small>Home</small></a>
+    <a href="students.html" class="bottom-nav-link"><span aria-hidden="true">♙</span><small>Students</small></a>
+    <a href="mark-entry.html" class="bottom-nav-link"><span aria-hidden="true">✎</span><small>Marks</small></a>
+    <a href="report-card.html" class="bottom-nav-link"><span aria-hidden="true">▧</span><small>Reports</small></a>
+    <button type="button" class="bottom-nav-link" id="moreBtn" aria-haspopup="true" aria-expanded="false" aria-controls="mobileMoreMenu"><span aria-hidden="true">•••</span><small>More</small></button>
+</nav>
+
+<!-- ===== MOBILE MORE MENU ===== -->
+<div class="mobile-more-menu" id="mobileMoreMenu" role="group" aria-label="More options">
+    <a href="process-result.html">Result Processing</a>
+    <a href="broadsheet.html">Broadsheet</a>
+    <a href="#help">Help &amp; Support</a>
+    <a href="setting.html">Settings</a>
+    <button type="button" id="mobileLogoutBtn">Logout</button>
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script src="Better-result.js" defer></script>
+</body>
+</html>

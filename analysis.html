@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#112f55">
+    <title>BetterResults | Performance Analytics</title>
+
+    <link rel="stylesheet" href="analysis.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+<div class="app-container">
+
+    <!-- HEADER -->
+    <header class="app-header">
+
+        <div class="header-inner">
+
+            <div class="brand">
+
+                <img
+                    src="11.jpg"
+                    alt="BetterResults logo"
+                    class="brand-logo"
+                    id="brandLogo">
+
+                <div class="brand-icon" id="brandFallback" aria-hidden="true" hidden>B</div>
+
+                <div>
+                    <h1>BetterResults</h1>
+                    <p>Performance Analytics</p>
+                </div>
+
+            </div>
+
+            <div class="header-actions">
+
+                <button
+                    type="button"
+                    class="icon-button"
+                    id="notificationButton"
+                    aria-label="Notifications">
+
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                    </svg>
+
+                </button>
+
+                <button
+                    type="button"
+                    class="icon-button profile-button"
+                    id="profileButton"
+                    aria-label="Profile">
+
+                    <span id="profileAvatar">T</span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- DASHBOARD NAVIGATION -->
+    <nav class="page-nav" aria-label="Page navigation">
+
+        <a href="dashboard.html" class="back-link" id="dashboardLink">
+            ← Dashboard
+        </a>
+
+    </nav>
+
+
+    <main class="main-content">
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="page-heading">
+
+            <div>
+                <h2>Performance Analytics</h2>
+
+                <p>
+                    Understand academic performance,
+                    identify learning gaps and monitor progress.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                id="refreshAnalytics"
+                class="btn btn-outline">
+
+                ↻ Refresh Analytics
+
+            </button>
+
+        </section>
+
+
+        <!-- ACADEMIC WORKSPACE -->
+        <section class="workspace-card" aria-label="Academic workspace">
+
+            <div class="workspace-item">
+
+                <span>Academic Session</span>
+
+                <strong id="analyticsSession">—</strong>
+
+            </div>
+
+
+            <div class="workspace-item">
+
+                <span>Term / Semester</span>
+
+                <strong id="analyticsTerm">—</strong>
+
+            </div>
+
+
+            <div class="workspace-item">
+
+                <span>Class</span>
+
+                <strong id="analyticsClass">—</strong>
+
+            </div>
+
+
+            <div class="workspace-item">
+
+                <span>Students</span>
+
+                <strong id="analyticsStudentCount">0</strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- DATA STATUS -->
+        <div
+            id="analyticsStatus"
+            class="analytics-status is-loading"
+            role="status"
+            aria-live="polite">
+
+            Loading academic performance data...
+
+        </div>
+
+
+
+        <!-- =================================
+             SECTION 1: CLASS PERFORMANCE
+             ================================= -->
+
+        <section class="analytics-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">01 / CLASS ANALYSIS</span>
+
+                    <h2>Class Performance</h2>
+
+                    <p>
+                        Overall academic performance of the class.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- CLASS PERFORMANCE CARDS -->
+            <div class="metric-grid">
+
+                <article class="metric-card">
+
+                    <span>Class Average</span>
+
+                    <strong id="classAverage">—</strong>
+
+                    <small>Overall class performance</small>
+
+                </article>
+
+
+                <article class="metric-card">
+
+                    <span>Highest Average</span>
+
+                    <strong id="highestAverage">—</strong>
+
+                    <small>Best student average</small>
+
+                </article>
+
+
+                <article class="metric-card">
+
+                    <span>Lowest Average</span>
+
+                    <strong id="lowestAverage">—</strong>
+
+                    <small>Lowest student average</small>
+
+                </article>
+
+
+                <article class="metric-card">
+
+                    <span>Pass Rate</span>
+
+                    <strong id="passRate">—</strong>
+
+                    <small>Percentage of students passing</small>
+
+                </article>
+
+
+                <article class="metric-card">
+
+                    <span>Failure Rate</span>
+
+                    <strong id="failureRate">—</strong>
+
+                    <small>Percentage of students failing</small>
+
+                </article>
+
+            </div>
+
+
+            <!-- CLASS CHARTS -->
+            <div class="chart-grid">
+
+                <article class="chart-card">
+
+                    <div class="chart-heading">
+
+                        <h3>Performance Distribution</h3>
+
+                        <p>
+                            Distribution of students across grade bands.
+                        </p>
+
+                    </div>
+
+                    <div class="chart-container">
+
+                        <canvas
+                            id="performanceDistributionChart"
+                            role="img"
+                            aria-label="Performance distribution chart"></canvas>
+
+                        <div
+                            class="chart-empty"
+                            id="distributionEmpty">
+
+                            No processed results available.
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <article class="chart-card">
+
+                    <div class="chart-heading">
+
+                        <h3>Pass and Failure Analysis</h3>
+
+                        <p>
+                            Comparison of students who passed and failed.
+                        </p>
+
+                    </div>
+
+                    <div class="chart-container">
+
+                        <canvas
+                            id="passFailureChart"
+                            role="img"
+                            aria-label="Pass and failure chart"></canvas>
+
+                        <div
+                            class="chart-empty"
+                            id="passFailureEmpty">
+
+                            No processed results available.
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================
+             SECTION 2: SUBJECT ANALYSIS
+             ================================= -->
+
+        <section class="analytics-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">02 / SUBJECT ANALYSIS</span>
+
+                    <h2>Subject Analysis</h2>
+
+                    <p>
+                        Compare subject performance and identify
+                        subjects requiring improvement.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- SUBJECT AVERAGE CHART -->
+            <article class="chart-card full-width-chart">
+
+                <div class="chart-heading">
+
+                    <h3>Average Performance by Subject</h3>
+
+                    <p>
+                        Compare the average scores achieved
+                        in each subject.
+                    </p>
+
+                </div>
+
+                <div class="chart-container large-chart">
+
+                    <canvas
+                        id="subjectAverageChart"
+                        role="img"
+                        aria-label="Average performance by subject chart"></canvas>
+
+                    <div
+                        class="chart-empty"
+                        id="subjectChartEmpty">
+
+                        No subject analysis available.
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- SUBJECT PERFORMANCE TABLE -->
+            <article class="table-card">
+
+                <div class="table-heading">
+
+                    <div>
+                        <h3>Subject Performance Summary</h3>
+
+                        <p>
+                            Detailed academic performance
+                            for every subject.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="table-responsive">
+
+                    <table class="analytics-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>S/N</th>
+
+                                <th>Subject</th>
+
+                                <th>Average</th>
+
+                                <th>Highest Score</th>
+
+                                <th>Lowest Score</th>
+
+                                <th>Passed</th>
+
+                                <th>Failed</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="subjectAnalysisBody">
+
+                            <tr>
+
+                                <td colspan="7" class="empty-row">
+
+                                    Subject analysis will appear here.
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+
+        <!-- =================================
+             SECTION 3: STUDENT PERFORMANCE
+             ================================= -->
+
+        <section class="analytics-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">03 / STUDENT ANALYSIS</span>
+
+                    <h2>Student Performance</h2>
+
+                    <p>
+                        Recognise excellent performance,
+                        identify learning difficulties
+                        and monitor academic improvement.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- TOP PERFORMING STUDENTS -->
+            <article class="table-card">
+
+                <div class="table-heading">
+
+                    <div>
+
+                        <h3>Top-Performing Students</h3>
+
+                        <p>
+                            Students with the highest overall averages.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-responsive">
+
+                    <table class="analytics-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Position</th>
+
+                                <th>Student Name</th>
+
+                                <th>Admission No.</th>
+
+                                <th>Aggregate</th>
+
+                                <th>Average</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="topStudentsBody">
+
+                            <tr>
+
+                                <td colspan="5" class="empty-row">
+
+                                    Top-performing students
+                                    will appear here.
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- STUDENTS REQUIRING SUPPORT -->
+            <article class="table-card">
+
+                <div class="table-heading">
+
+                    <div>
+
+                        <h3>Students Requiring Academic Support</h3>
+
+                        <p>
+                            Identify students whose performance
+                            indicates a need for additional attention.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-responsive">
+
+                    <table class="analytics-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>S/N</th>
+
+                                <th>Student Name</th>
+
+                                <th>Admission No.</th>
+
+                                <th>Average</th>
+
+                                <th>Failed Subjects</th>
+
+                                <th>Support Status</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="supportStudentsBody">
+
+                            <tr>
+
+                                <td colspan="6" class="empty-row">
+
+                                    Academic support information
+                                    will appear here.
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- STUDENT IMPROVEMENT -->
+            <article class="table-card">
+
+                <div class="table-heading">
+
+                    <div>
+
+                        <h3>Student Improvement</h3>
+
+                        <p>
+                            Compare current performance with
+                            previous academic terms when
+                            historical records are available.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="table-responsive">
+
+                    <table class="analytics-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>S/N</th>
+
+                                <th>Student Name</th>
+
+                                <th>Previous Average</th>
+
+                                <th>Current Average</th>
+
+                                <th>Difference</th>
+
+                                <th>Performance Trend</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="improvementStudentsBody">
+
+                            <tr>
+
+                                <td colspan="6" class="empty-row">
+
+                                    Historical performance
+                                    will appear here when available.
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+
+            <!-- IMPROVEMENT CHART -->
+            <article class="chart-card full-width-chart">
+
+                <div class="chart-heading">
+
+                    <h3>Academic Progress Overview</h3>
+
+                    <p>
+                        Visual comparison of student averages
+                        across available academic terms.
+                    </p>
+
+                </div>
+
+                <div class="chart-container large-chart">
+
+                    <canvas
+                        id="studentImprovementChart"
+                        role="img"
+                        aria-label="Academic progress overview chart"></canvas>
+
+                    <div
+                        class="chart-empty"
+                        id="improvementChartEmpty">
+
+                        Historical results are not available.
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- FOOTNOTE -->
+        <div class="analytics-note">
+
+            <strong>Academic Data Integrity</strong>
+
+            <p>
+                All performance figures are generated from
+                processed academic records. Missing or
+                unavailable records are not treated as zero.
+                Historical comparisons are displayed only
+                when previous results are available.
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+
+        <p>© BetterSchool | BetterResults</p>
+
+        <span>
+            Simple Result Processing. Better School Performance.
+        </span>
+
+    </footer>
+
+</div>
+
+
+<script src="analysis.js"></script>
+
+</body>
+</html>

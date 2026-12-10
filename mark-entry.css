@@ -1,0 +1,414 @@
+:root {
+    --navy: #102b50;
+    --blue: #1769e0;
+    --blue-light: #eaf2ff;
+    --green: #159765;
+    --red: #dc5555;
+    --orange: #e99a32;
+    --text: #26364a;
+    --muted: #7b8797;
+    --border: #e6ebf1;
+    --background: #f5f7fb;
+    --white: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+
+/* TOPBAR */
+.topbar {
+    min-height: 70px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--navy);
+    min-width: 0;
+}
+
+.brand-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.brand strong, .brand small { display: block; }
+.brand small { color: var(--muted); font-size: 10px; }
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.icon-btn {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    background: var(--blue-light);
+    color: var(--blue);
+    border: none;
+    border-radius: 50%;
+    transition: 0.2s;
+}
+
+.icon-btn:hover { background: var(--blue); color: white; }
+
+/* DASHBOARD NAVIGATION */
+.subnav {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 14px 20px 0;
+}
+
+.dashboard-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.dashboard-link:hover { border-color: var(--blue); background: var(--blue-light); }
+
+/* PAGE LAYOUT */
+.container { max-width: 1150px; margin: auto; padding: 24px 20px 32px; }
+
+.section-description { color: var(--muted); font-size: 13px; }
+
+.book-summary small { color: var(--muted); font-size: 11px; }
+
+/* ENTRY METHOD */
+#methodScreen h2 { color: var(--navy); font-size: 20px; }
+
+.method-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.method-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 27px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: 0.2s;
+}
+
+.method-card:hover {
+    border-color: var(--blue);
+    box-shadow: 0 7px 22px rgba(16, 43, 80, 0.08);
+    transform: translateY(-2px);
+}
+
+.method-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: var(--blue-light);
+    border-radius: 12px;
+    font-size: 23px;
+}
+
+.method-card strong { color: var(--navy); font-size: 18px; }
+.method-card p { color: var(--muted); font-size: 13px; }
+.method-action { color: var(--blue); font-size: 12px; font-weight: bold; margin-top: 8px; }
+
+/* SECTION HEADINGS */
+.text-back {
+    border: none;
+    background: transparent;
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.section-title h2 { color: var(--navy); font-size: 20px; }
+.section-title p { color: var(--muted); font-size: 12px; }
+
+.mode-badge {
+    background: var(--blue-light);
+    color: var(--blue);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* FORM CARD */
+.form-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(16, 43, 80, 0.04);
+}
+
+.form-group { position: relative; margin-bottom: 23px; }
+
+.form-group label {
+    display: block;
+    color: var(--navy);
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    height: 47px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0 12px;
+    background: white;
+    outline: none;
+    color: var(--text);
+}
+
+.form-group input:focus,
+.form-group select:focus { border-color: var(--blue); }
+
+/* STUDENT SEARCH */
+.suggestions {
+    position: absolute;
+    z-index: 20;
+    top: 75px;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.suggestion-item {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: white;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    color: var(--navy);
+}
+
+.suggestion-item:hover { background: var(--blue-light); }
+.suggestion-item small { display: block; color: var(--muted); font-size: 10px; }
+
+.selected-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 8px;
+    background: var(--blue-light);
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--blue);
+    color: white;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.selected-box strong, .selected-box small { display: block; }
+.selected-box strong { color: var(--navy); font-size: 13px; }
+.selected-box small { color: var(--muted); font-size: 11px; }
+
+/* INDIVIDUAL ASSESSMENT */
+.subheading { border-top: 1px solid var(--border); padding-top: 20px; margin-bottom: 17px; }
+.subheading h3 { color: var(--navy); font-size: 16px; }
+.subheading p { color: var(--muted); font-size: 12px; }
+
+.assessment-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+.assessment-field {
+    background: #fbfcfe;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 15px;
+}
+
+.assessment-field label {
+    display: block;
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+.assessment-field input {
+    width: 100%;
+    height: 43px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 0 10px;
+    outline: none;
+}
+
+.assessment-field input:focus { border-color: var(--blue); }
+
+/* BUTTONS AND MESSAGES */
+.message { min-height: 20px; margin-top: 15px; font-size: 12px; }
+.success { color: var(--green); }
+.error { color: var(--red); }
+
+.action-buttons { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+
+.button-primary, .button-secondary {
+    border: none;
+    border-radius: 8px;
+    padding: 13px 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.button-primary { background: var(--blue); color: white; }
+.button-primary:hover { background: #1055bd; }
+.button-secondary { background: var(--blue-light); color: var(--blue); }
+
+/* BULK ENTRY SUMMARY */
+.book-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; }
+.book-summary div { background: #f7f9fc; padding: 12px; border-radius: 8px; }
+.book-summary strong { display: block; color: var(--navy); font-size: 19px; }
+
+.progress-track { height: 7px; background: #e9edf3; border-radius: 20px; overflow: hidden; margin-bottom: 20px; }
+#bookProgress { height: 100%; width: 0; background: var(--green); transition: width 0.2s; }
+
+.table-heading { margin-bottom: 12px; }
+.table-heading h3 { color: var(--navy); font-size: 16px; }
+.table-heading p { color: var(--muted); font-size: 12px; }
+
+/* EXCEL-STYLE MARKS TABLE */
+.marks-book-container { width: 100%; }
+
+.marks-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: white;
+}
+
+.marks-table { width: 100%; min-width: 1050px; border-collapse: collapse; white-space: nowrap; }
+
+.marks-table th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #edf3fc;
+    color: var(--navy);
+    padding: 13px 10px;
+    font-size: 11px;
+    border-bottom: 2px solid var(--border);
+    text-align: left;
+}
+
+.marks-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); font-size: 12px; }
+.marks-table tbody tr:hover { background: #f7faff; }
+
+.serial-cell { text-align: center; font-weight: bold; color: var(--muted); }
+.admission-cell { color: var(--blue); font-weight: bold; }
+.student-name-cell { color: var(--navy); font-weight: bold; min-width: 150px; }
+
+.marks-table input {
+    width: 75px;
+    height: 38px;
+    text-align: center;
+    font-weight: bold;
+    color: var(--navy);
+    border: 1px solid #dce3ed;
+    border-radius: 6px;
+    background: white;
+}
+
+.marks-table input:focus { border-color: var(--blue); outline: 2px solid rgba(23, 105, 224, 0.10); }
+
+.book-total, .book-percentage, .book-grade, .book-remark { font-weight: bold; color: var(--navy); }
+.book-grade { color: var(--green); }
+
+/* FOOTER */
+footer { padding: 20px; text-align: center; color: var(--muted); font-size: 11px; }
+
+/* TABLET */
+@media (max-width: 768px) {
+
+    .topbar { padding: 0 14px; }
+    .subnav { padding: 12px 13px 0; }
+    .container { padding: 18px 13px; }
+    .method-grid { grid-template-columns: 1fr; }
+    .method-card { padding: 20px; }
+    .form-card { padding: 17px 13px; }
+    .assessment-grid { grid-template-columns: 1fr; }
+
+    .action-buttons { display: grid; grid-template-columns: 1fr; }
+    .action-buttons button { width: 100%; }
+
+    .section-title h2 { font-size: 17px; }
+
+    .marks-table-wrapper { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .marks-table { display: table; width: max-content; min-width: 1050px; }
+    .marks-table th, .marks-table td { padding: 12px 10px; font-size: 12px; }
+    .marks-table input { width: 75px; height: 42px; font-size: 14px; }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+    .brand small { display: none; }
+    .icon-btn { width: 36px; height: 36px; }
+}

@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BetterResults | Account & School Setup</title>
+    <meta name="description" content="Create your BetterResults teacher account and configure your school's academic settings.">
+    <meta name="theme-color" content="#102b55">
+
+    <link rel="stylesheet" href="setting.css">
+</head>
+
+<body>
+
+<div class="setup-wizard">
+
+    <!-- STEP 1: TEACHER ACCOUNT -->
+
+    <section class="wizard-step" id="accountStep">
+
+        <div class="account-card">
+
+            <div class="account-heading">
+
+                <img src="11.jpg" alt="BetterResults Logo" class="account-logo">
+
+                <span class="eyebrow">BETTERRESULTS</span>
+
+                <h1>Welcome to BetterResults</h1>
+
+                <p>
+                    Your school result management journey starts here.
+                    Login or create an account to continue.
+                </p>
+
+            </div>
+
+            <div class="account-options">
+
+                <button type="button" class="account-option active" id="showLogin">
+                    Login
+                </button>
+
+                <button type="button" class="account-option" id="showRegister">
+                    Create Account
+                </button>
+
+            </div>
+
+            <!-- LOGIN FORM -->
+
+            <form id="loginForm">
+
+                <div class="section-heading">
+                    <h2>Welcome Back!</h2>
+                    <p>Enter your account details to access BetterResults.</p>
+                </div>
+
+                <label for="loginEmail">
+                    Email Address
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        required>
+                </label>
+
+                <label for="loginPassword">
+                    Password
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required>
+                </label>
+
+                <button type="submit" class="btn btn-primary">
+                    Login & Continue
+                </button>
+
+                <p class="account-switch">
+                    Don't have an account?
+                    <a href="#" id="goToRegister">Create Account</a>
+                </p>
+
+            </form>
+
+            <!-- REGISTRATION FORM -->
+
+            <form id="registrationForm" hidden>
+
+                <div class="section-heading">
+                    <h2>Create Teacher Account</h2>
+                    <p>Fill in your information to create your account.</p>
+                </div>
+
+                <label for="registerName">
+                    Full Name
+                    <input
+                        type="text"
+                        id="registerName"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required>
+                </label>
+
+                <label for="registerEmail">
+                    Email Address
+                    <input
+                        type="email"
+                        id="registerEmail"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        required>
+                </label>
+
+                <label for="registerPhone">
+                    Phone Number
+                    <input
+                        type="tel"
+                        id="registerPhone"
+                        placeholder="Enter your phone number"
+                        autocomplete="tel"
+                        required>
+                </label>
+
+                <label for="registerPassword">
+                    Password
+                    <input
+                        type="password"
+                        id="registerPassword"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        minlength="6"
+                        required>
+                </label>
+
+                <label for="confirmPassword">
+                    Confirm Password
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm your password"
+                        autocomplete="new-password"
+                        required>
+                </label>
+
+                <button type="submit" class="btn btn-primary">
+                    Create Account & Continue
+                </button>
+
+                <p class="account-switch">
+                    Already have an account?
+                    <a href="#" id="goToLogin">Login here</a>
+                </p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- STEP 2: SCHOOL SETUP -->
+
+    <section class="wizard-step" id="schoolSetupStep" hidden>
+
+        <!-- FIXED HEADER -->
+
+        <header class="school-topbar">
+
+            <a href="#" class="brand-area" aria-label="BetterResults">
+                <img src="11.jpg" alt="BetterResults Logo">
+
+                <span>
+                    Better<span>Results</span>
+                </span>
+            </a>
+
+            <a
+                href="#teacherSettings"
+                class="profile-icon"
+                aria-label="Go to teacher profile"
+                title="Teacher Profile">
+
+                <svg
+                    viewBox="0 0 24 24"
+                    width="23"
+                    height="23"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true">
+
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M5 21a7 7 0 0 1 14 0"></path>
+
+                </svg>
+
+            </a>
+
+        </header>
+
+
+        <!-- SETUP STEPS -->
+
+        <div class="wizard-progress">
+
+            <div class="progress-step completed">
+                <span>1</span>
+
+                <div>
+                    <strong>Teacher Account</strong>
+                    <small>Account created</small>
+                </div>
+            </div>
+
+            <div class="progress-line"></div>
+
+            <div class="progress-step active">
+                <span>2</span>
+
+                <div>
+                    <strong>School Setup</strong>
+                    <small>Configure your school</small>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="settings-container">
+
+            <!-- PAGE HEADER -->
+
+            <header class="page-header">
+
+                <div>
+
+                    <h1>School Settings</h1>
+
+                    <p>
+                        Configure your school and academic settings.
+                    </p>
+                </div>
+
+            </header>
+
+
+            <!-- SETTINGS MENU -->
+
+            <section class="settings-menu-card" id="settingsMenu">
+
+                <h3>Settings Menu</h3>
+
+                <div class="settings-menu-links">
+
+                    <button class="settings-nav active" data-target="schoolSettings">
+                        School Information
+                    </button>
+
+                    <button class="settings-nav" data-target="academicSettings">
+                        Academic Sessions
+                    </button>
+
+                    <button class="settings-nav" data-target="assessmentSettings">
+                        Assessment Structure
+                    </button>
+
+                    <button class="settings-nav" data-target="gradingSettings">
+                        Grading System
+                    </button>
+
+                    <button class="settings-nav" data-target="reportSettings">
+                        Report Card
+                    </button>
+
+                    <button class="settings-nav" data-target="teacherSettings">
+                        Teacher Profile
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- SETTINGS CONTENT -->
+
+            <main class="settings-content">
+
+                <!-- SCHOOL INFORMATION -->
+
+                <section class="settings-panel" id="schoolSettings">
+
+                    <div class="section-heading">
+                        <h2>School Information</h2>
+                        <p>Manage the information displayed on school reports.</p>
+                    </div>
+
+                    <form id="schoolInformationForm" class="settings-form">
+
+                        <label>
+                            School Name
+                            <input type="text" id="schoolName" required>
+                        </label>
+
+                        <label>
+                            School Address
+                            <textarea id="schoolAddress"></textarea>
+                        </label>
+
+                        <div class="form-grid">
+
+                            <label>
+                                Email Address
+                                <input type="email" id="schoolEmail">
+                            </label>
+
+                            <label>
+                                Phone Number
+                                <input type="tel" id="schoolPhone">
+                            </label>
+
+                        </div>
+
+                        <label>
+                            Website
+                            <input type="url" id="schoolWebsite">
+                        </label>
+
+                        <label>
+                            School Logo
+                            <input type="file" id="schoolLogo" accept="image/*">
+                        </label>
+
+                        <div class="logo-preview">
+                            <img id="schoolLogoPreview" alt="School logo preview">
+                            <span id="logoPlaceholder">Logo preview</span>
+                        </div>
+
+                        <button class="btn btn-primary" type="submit">
+                            Save School Information
+                        </button>
+
+                    </form>
+
+                </section>
+
+
+                <!-- ACADEMIC SESSIONS -->
+
+                <section class="settings-panel" id="academicSettings">
+
+                    <div class="section-heading">
+                        <h2>Academic Sessions</h2>
+                        <p>Create and manage your school's academic sessions and terms.</p>
+                    </div>
+
+                    <form id="academicSessionForm" class="settings-form">
+
+                        <label>
+                            Academic Session
+                            <input
+                                type="text"
+                                id="newSession"
+                                placeholder="e.g. 2026/2027"
+                                required>
+                        </label>
+
+                        <div class="checkbox-group">
+
+                            <label>
+                                <input type="checkbox" name="academicPeriods" value="First Term">
+                                First Term
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="academicPeriods" value="Second Term">
+                                Second Term
+                            </label>
+
+                            <label>
+                                <input type="checkbox" name="academicPeriods" value="Third Term">
+                                Third Term
+                            </label>
+
+                        </div>
+
+                        <button class="btn btn-primary" type="submit">
+                            Add Academic Session
+                        </button>
+
+                    </form>
+
+                    <div class="table-wrapper">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Session</th>
+                                    <th>Periods</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="academicSessionsBody"></tbody>
+                        </table>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ASSESSMENT STRUCTURE -->
+
+                <section class="settings-panel" id="assessmentSettings">
+
+                    <div class="section-heading">
+                        <h2>Assessment Structure</h2>
+                        <p>Configure how students' marks are calculated.</p>
+                    </div>
+
+                    <form id="assessmentForm" class="settings-form">
+
+                        <label>
+                            Assessment Type
+
+                            <select id="assessmentType">
+                                <option value="CA1_CA2_EXAM">
+                                    CA 1 + CA 2 + Examination
+                                </option>
+
+                                <option value="CA1_EXAM">
+                                    CA + Examination
+                                </option>
+                            </select>
+                        </label>
+
+                        <div class="form-grid">
+
+                            <label>
+                                Maximum Total
+                                <input type="number" id="maximumTotal" value="100" min="1">
+                            </label>
+
+                            <label>
+                                CA 1 Maximum
+                                <input type="number" id="ca1Maximum" value="20" min="0">
+                            </label>
+
+                            <label>
+                                CA 2 Maximum
+                                <input type="number" id="ca2Maximum" value="10" min="0">
+                            </label>
+
+                            <label>
+                                Examination Maximum
+                                <input type="number" id="examMaximum" value="70" min="0">
+                            </label>
+
+                        </div>
+
+                        <div class="total-display">
+                            Assessment Total:
+                            <strong id="assessmentTotalDisplay">100</strong>
+                        </div>
+
+                        <p id="assessmentValidation" class="validation-message"></p>
+
+                        <button class="btn btn-primary" type="submit">
+                            Save Assessment Structure
+                        </button>
+
+                    </form>
+
+                </section>
+
+
+                <!-- GRADING SYSTEM -->
+
+                <section class="settings-panel" id="gradingSettings">
+
+                    <div class="section-heading">
+                        <h2>Grading System</h2>
+                        <p>Configure score ranges, grades and performance remarks.</p>
+                    </div>
+
+                    <label class="standalone-label">
+                        Grading Preset
+
+                        <select id="gradingPreset">
+                            <option value="default">Standard School Grading</option>
+                            <option value="four-point">Four Grade Categories</option>
+                        </select>
+                    </label>
+
+                    <div class="table-wrapper">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Grade</th>
+                                    <th>Minimum</th>
+                                    <th>Maximum</th>
+                                    <th>Remark</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="gradingTableBody"></tbody>
+                        </table>
+
+                    </div>
+
+                    <div class="button-row">
+
+                        <button class="btn btn-outline" type="button" id="addGradeBtn">
+                            Add Grade
+                        </button>
+
+                        <button class="btn btn-primary" type="button" id="saveGradingBtn">
+                            Save Grading System
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- REPORT CARD -->
+
+                <section class="settings-panel" id="reportSettings">
+
+                    <div class="section-heading">
+                        <h2>Report Card Configuration</h2>
+                        <p>Choose what appears on student report cards.</p>
+                    </div>
+
+                    <form id="reportConfigurationForm" class="settings-form">
+
+                        <div class="checkbox-list">
+
+                            <label>
+                                <input type="checkbox" id="showSchoolLogo" checked>
+                                Show School Logo
+                            </label>
+
+                            <label>
+                                <input type="checkbox" id="showSchoolAddress" checked>
+                                Show School Address
+                            </label>
+
+                            <label>
+                                <input type="checkbox" id="showAdmissionNumber" checked>
+                                Show Admission Number
+                            </label>
+
+                            <label>
+                                <input type="checkbox" id="showStudentPosition" checked>
+                                Show Student Position
+                            </label>
+
+                            <label>
+                                <input type="checkbox" id="showClassAverage" checked>
+                                Show Class Average
+                            </label>
+
+                            <label>
+                                <input type="checkbox" id="showTeacherComment" checked>
+                                Show Teacher's Comment
+                            </label>
+
+                            <label>
+                                <input type="checkbox" id="showHeadComment" checked>
+                                Show Head Teacher's Comment
+                            </label>
+
+                            <label>
+                                <input type="checkbox" id="showSignatures" checked>
+                                Show Signatures
+                            </label>
+
+                            <label>
+                                <input type="checkbox" id="showNextResumption" checked>
+                                Show Next Resumption Date
+                            </label>
+
+                        </div>
+
+                        <label>
+                            Report Orientation
+
+                            <select id="reportOrientation">
+                                <option value="portrait">Portrait</option>
+                                <option value="landscape">Landscape</option>
+                            </select>
+                        </label>
+
+                        <button class="btn btn-primary" type="submit">
+                            Save Report Configuration
+                        </button>
+
+                    </form>
+
+                </section>
+
+
+                <!-- TEACHER PROFILE -->
+
+                <section class="settings-panel" id="teacherSettings">
+
+                    <div class="section-heading">
+                        <h2>Teacher Profile</h2>
+                        <p>Manage the teacher's personal and professional information.</p>
+                    </div>
+
+                    <form id="teacherProfileForm" class="settings-form">
+
+                        <label>
+                            Full Name
+                            <input type="text" id="teacherName">
+                        </label>
+
+                        <label>
+                            Email Address
+                            <input type="email" id="teacherEmail">
+                        </label>
+
+                        <label>
+                            Phone Number
+                            <input type="tel" id="teacherPhone">
+                        </label>
+
+                        <label>
+                            Position / Role
+                            <input type="text" id="teacherRole" placeholder="e.g. Class Teacher">
+                        </label>
+
+                        <label>
+                            Signature Image (optional)
+                            <input type="file" id="teacherSignature" accept="image/*">
+                        </label>
+
+                        <button class="btn btn-primary" type="submit">
+                            Save Teacher Profile
+                        </button>
+
+                    </form>
+
+                </section>
+
+            </main>
+
+
+            <!-- FINAL SUBMIT BUTTON -->
+
+            <div class="setup-finish">
+
+                <div class="finish-message">
+                    <h2>Ready to get started?</h2>
+                    <p>
+                        Review your settings, then submit to continue to your dashboard.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    class="btn btn-submit-dashboard"
+                    id="submitAndDashboardBtn">
+
+                    Submit & Go to Dashboard
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        width="18"
+                        height="18"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true">
+
+                        <path d="M5 12h14"></path>
+                        <path d="m12 5 7 7-7 7"></path>
+
+                    </svg>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- NOTIFICATIONS -->
+
+<div id="settingsNotification" class="settings-notification"></div>
+
+
+<!-- SETTINGS JAVASCRIPT -->
+
+<script src="setting.js"></script>
+
+
+<!-- FINAL SUBMIT ACTION -->
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const submitButton = document.getElementById("submitAndDashboardBtn");
+
+    if (!submitButton) return;
+
+    submitButton.addEventListener("click", async function () {
+
+        const schoolName = document.getElementById("schoolName");
+
+        if (!schoolName || !schoolName.value.trim()) {
+            alert("Please enter your school name before continuing.");
+            schoolName?.focus();
+            return;
+        }
+
+        if (typeof saveAllSettings !== "function") {
+            alert("The settings save function was not found. Please check setting.js.");
+            return;
+        }
+
+        const originalText = submitButton.innerHTML;
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Saving settings...";
+
+        try {
+
+            await Promise.resolve(saveAllSettings());
+
+            localStorage.setItem("betterResultsSetupCompleted", "true");
+
+            window.location.href = "dashboard.html";
+
+        } catch (error) {
+
+            console.error("Setup submission error:", error);
+
+            alert("There was a problem saving your settings. Please try again.");
+
+            submitButton.disabled = false;
+            submitButton.innerHTML = originalText;
+
+        }
+
+    });
+
+});
+</script>
+
+</body>
+</html>

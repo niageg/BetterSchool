@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#142B55">
+<title>BetterResults | Academic Records</title>
+
+<!-- PDF engine (jsPDF + AutoTable) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+<!-- Print page rules (overridden at runtime for orientation) -->
+<style id="pageStyle">@media print { @page { size: A4 landscape; margin: 10mm; } }</style>
+
+<link rel="stylesheet" href="broadsheet.css">
+</head>
+<body>
+
+<div class="app-container">
+
+  <!-- ================= HEADER ================= -->
+  <header class="app-header">
+    <div class="brand">
+      <img class="brand-logo" src="11.jpg" alt="BetterResults logo">
+      <div class="brand-details">
+        <h1>BetterResults</h1>
+        <p>Academic Records Management</p>
+      </div>
+    </div>
+    <a class="back-nav" href="Better-result.html">&larr; Dashboard</a>
+  </header>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main-content">
+
+    <!-- Hero -->
+    <section class="hero">
+      <span class="eyebrow">Reports</span>
+      <h2>Broadsheet &amp; Master Sheet</h2>
+      <p>Preview, print or download professional PDF records for any student or the whole class.</p>
+    </section>
+
+    <!-- ============ DOCUMENT COLOURS (collapsible) ============ -->
+    <section class="theme-card" aria-label="Document colours">
+      <div class="theme-head">
+        <div>
+          <h3>Document Colours</h3>
+          <p>Customise only the printable sheet &amp; PDF. The page stays on your brand colour.</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="toggleTheme">Change Colour</button>
+      </div>
+
+      <div class="theme-controls" id="themeControls" hidden>
+        <div class="swatches" id="themeSwatches" role="group" aria-label="Colour presets"></div>
+        <div class="theme-pickers">
+          <label>Primary <input type="color" id="primaryColor" value="#142B55"></label>
+          <label>Accent <input type="color" id="accentColor" value="#2563EB"></label>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="resetTheme">Reset to Brand</button>
+      </div>
+
+      <p class="theme-note" id="themeNote" hidden>
+        This primary colour is quite light, so table headers may be hard to read. Choose a darker shade.
+      </p>
+    </section>
+
+    <!-- ============ WORKSPACE ============ -->
+    <section class="workspace-card">
+      <div class="workspace-heading">
+        <div>
+          <h3>Current Academic Workspace</h3>
+          <p>Your active academic information.</p>
+        </div>
+        <span class="workspace-badge">Active</span>
+      </div>
+      <div class="workspace-grid">
+        <div class="workspace-item"><span>Academic Session</span><strong id="academicSession">—</strong></div>
+        <div class="workspace-item"><span>Term / Semester</span><strong id="academicTerm">—</strong></div>
+        <div class="workspace-item"><span>Class</span><strong id="academicClass">—</strong></div>
+        <div class="workspace-item"><span>Registered Students</span><strong id="masterStudentCount">0</strong></div>
+      </div>
+    </section>
+
+    <div class="section-title">
+      <h3>Generate Academic Documents</h3>
+      <p>Select the document you want to generate.</p>
+    </div>
+
+    <!-- ============ DOCUMENT CARDS ============ -->
+    <div class="document-grid">
+
+      <!-- Student broadsheet -->
+      <section class="module-card">
+        <div class="module-heading">
+          <div class="module-icon">01</div>
+          <div>
+            <h3>Student Broadsheet</h3>
+            <p>An individual student's complete academic performance record.</p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="studentSelect">Select Student</label>
+          <select id="studentSelect"><option value="">Loading students...</option></select>
+          <small>Choose a student to generate their broadsheet.</small>
+        </div>
+
+        <div class="student-information" id="selectedStudentInfo">
+          <div class="information-grid">
+            <div><span>Student Name</span><strong id="selectedStudentName">—</strong></div>
+            <div><span>Admission Number</span><strong id="selectedAdmissionNumber">—</strong></div>
+            <div><span>Result Status</span><strong id="selectedResultStatus">Not selected</strong></div>
+          </div>
+        </div>
+
+        <div class="module-actions">
+          <button type="button" class="btn btn-primary" id="previewStudent">Preview</button>
+          <button type="button" class="btn btn-outline" id="downloadStudent">Download PDF</button>
+        </div>
+
+        <div id="studentValidation" class="validation-message" aria-live="polite"></div>
+      </section>
+
+      <!-- Master sheet -->
+      <section class="module-card">
+        <div class="module-heading">
+          <div class="module-icon module-icon-secondary">02</div>
+          <div>
+            <h3>Class Master Sheet</h3>
+            <p>All students, subject scores, aggregate, average and position.</p>
+          </div>
+        </div>
+
+        <div class="master-information">
+          <div><span>Registered Students</span><strong id="masterStudentCountDisplay">0</strong></div>
+          <div><span>Available Subjects</span><strong id="masterSubjectCount">0</strong></div>
+        </div>
+
+        <div class="master-description">
+          <div class="master-description-icon">✓</div>
+          <p>Shows CA, Exam and Total for every subject. Download as a landscape A4 PDF.</p>
+        </div>
+
+        <div class="module-actions">
+          <button type="button" class="btn btn-primary" id="previewMaster">Preview</button>
+          <button type="button" class="btn btn-outline" id="downloadMaster">Download PDF</button>
+        </div>
+
+        <div id="masterValidation" class="validation-message" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <!-- ============ PREVIEW ============ -->
+    <section id="documentPreview" class="preview-section" hidden>
+      <div class="preview-toolbar">
+        <div>
+          <span class="eyebrow">Document Preview</span>
+          <h3 id="previewTitle">Document Preview</h3>
+        </div>
+        <div class="preview-actions">
+          <button type="button" class="btn btn-outline" id="printDocument">Print</button>
+          <button type="button" class="btn btn-primary" id="downloadPdf">Download PDF</button>
+          <button type="button" class="close-preview" id="closePreview" aria-label="Close preview">&times;</button>
+        </div>
+      </div>
+
+      <!-- ====== THE SHEET (only this area recolours) ====== -->
+      <div id="printArea" class="print-area">
+        <div class="print-school-header">
+          <img id="printSchoolLogo" src="" alt="School Logo" hidden>
+          <div class="school-details">
+            <h1 id="printSchoolName">School Name</h1>
+            <p id="printSchoolAddress"></p>
+            <p id="printSchoolContact"></p>
+          </div>
+        </div>
+
+        <div class="document-heading">
+          <h2 id="printDocumentName">STUDENT BROADSHEET</h2>
+          <p id="printAcademicInformation"></p>
+        </div>
+
+        <div id="printStudentInformation" class="print-student-information">
+          <div><strong>Student Name:</strong> <span id="printStudentName">—</span></div>
+          <div><strong>Admission Number:</strong> <span id="printAdmissionNumber">—</span></div>
+          <div><strong>Class:</strong> <span id="printStudentClass">—</span></div>
+        </div>
+
+        <div class="print-table-wrapper">
+          <table id="academicPrintTable" class="print-academic-table">
+            <thead id="printTableHead"></thead>
+            <tbody id="printTableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="printSummary" class="print-summary"></div>
+
+        <div id="printComments" class="print-comments">
+          <div><strong>Class Teacher's Comment:</strong> <span id="printTeacherComment"></span></div>
+          <div><strong>Head Teacher's Comment:</strong> <span id="printHeadComment"></span></div>
+        </div>
+
+        <div class="signature-section">
+          <div><span></span><p>Class Teacher's Signature</p></div>
+          <div><span></span><p>Head Teacher's Signature</p></div>
+        </div>
+
+        <div class="print-footer"><p>Generated by BetterResults | BetterSchool</p></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="app-footer">
+    <div><strong>BetterResults</strong><span>by BetterSchool</span></div>
+    <p>Simple Result Processing. Better School Performance.</p>
+  </footer>
+</div>
+
+<script src="broadsheet.js"></script>
+</body>
+</html>

@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BetterSchool | Smarter Schools. Brighter Futures.</title>
+<meta name="description" content="BetterSchool is an all-in-one digital school management platform. Manage admissions, students, results, attendance, fees, communication and online learning.">
+<meta name="theme-color" content="#102b55">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BetterSchool | Smarter Schools. Brighter Futures.">
+<meta property="og:description" content="One platform to manage admissions, results, attendance, fees, communication and online learning.">
+<meta property="og:image" content="11.jpg">
+<link rel="icon" href="11.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* =====================================================
+   BETTERSCHOOL: PREMIUM DESIGN SYSTEM
+   ===================================================== */
+
+/* 1. DESIGN TOKENS */
+:root{
+    --primary:#102b55;
+    --secondary:#1769d2;
+    --secondary-2:#2f8cff;
+    --accent:#eaf3ff;
+    --light:#f6f9fd;
+    --white:#ffffff;
+    --dark:#14233a;
+    --text:#566884;
+    --border:#e3e9f2;
+    --success:#12a06a;
+    --radius:16px;
+    --radius-sm:10px;
+    --shadow-sm:0 1px 2px rgba(16,43,85,.06),0 2px 6px rgba(16,43,85,.04);
+    --shadow:0 2px 4px rgba(16,43,85,.04),0 12px 32px rgba(16,43,85,.08);
+    --shadow-lg:0 4px 8px rgba(16,43,85,.05),0 28px 64px rgba(16,43,85,.16);
+    --header-bg:rgba(255,255,255,.82);
+    --grad:linear-gradient(135deg,#1769d2 0%,#2f8cff 100%);
+    --font-head:"Plus Jakarta Sans","Inter",Arial,Helvetica,sans-serif;
+    --font-body:"Inter","Plus Jakarta Sans",Arial,Helvetica,sans-serif;
+    color-scheme:light;
+}
+
+[data-theme="dark"]{
+    --primary:#a9caff;
+    --secondary:#69a7ff;
+    --secondary-2:#8bbcff;
+    --accent:#1c3555;
+    --light:#0f1c2f;
+    --white:#142238;
+    --dark:#e8eef8;
+    --text:#b3c0d2;
+    --border:#2a3d57;
+    --success:#55d69a;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.3);
+    --shadow:0 2px 4px rgba(0,0,0,.25),0 12px 32px rgba(0,0,0,.28);
+    --shadow-lg:0 4px 8px rgba(0,0,0,.3),0 28px 64px rgba(0,0,0,.4);
+    --header-bg:rgba(20,34,56,.82);
+    --grad:linear-gradient(135deg,#4f97f5 0%,#7db6ff 100%);
+    color-scheme:dark;
+}
+
+/* 2. BASE */
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{
+    scroll-behavior:smooth;
+    scroll-padding-top:90px;
+    -webkit-text-size-adjust:100%;
+}
+
+body{
+    font-family:var(--font-body);
+    background:var(--white);
+    color:var(--dark);
+    line-height:1.65;
+    font-size:15px;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    text-rendering:optimizeLegibility;
+}
+
+h1,h2,h3,h4{
+    font-family:var(--font-head);
+    letter-spacing:-.02em;
+    line-height:1.2;
+}
+
+a{text-decoration:none;color:inherit}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+img{max-width:100%}
+
+:focus-visible{
+    outline:3px solid rgba(23,105,210,.5);
+    outline-offset:3px;
+    border-radius:6px;
+}
+
+.container{width:92%;max-width:1200px;margin:auto}
+.section{padding:96px 0}
+.section-light{background:var(--light)}
+
+.section-heading{
+    text-align:center;
+    max-width:680px;
+    margin:0 auto 56px;
+}
+
+.section-heading h2,
+.about-content h2,
+.results-content h2,
+.presence-content h2,
+.contact-info h2{
+    color:var(--primary);
+    font-size:clamp(28px,3.4vw,40px);
+    font-weight:800;
+    line-height:1.18;
+    letter-spacing:-.03em;
+    margin-bottom:14px;
+}
+
+.section-heading p{color:var(--text);font-size:17px;line-height:1.7}
+
+.tag{
+    display:inline-block;
+    color:var(--secondary);
+    background:var(--accent);
+    border:1px solid rgba(23,105,210,.16);
+    padding:6px 14px;
+    border-radius:999px;
+    font-family:var(--font-head);
+    font-size:14px;
+    font-weight:700;
+    letter-spacing:.01em;
+    margin-bottom:16px;
+}
+
+.skip-link{
+    position:absolute;
+    left:-999px;
+    top:10px;
+    background:var(--primary);
+    color:var(--white);
+    padding:10px 16px;
+    border-radius:8px;
+    z-index:100001;
+}
+.skip-link:focus{left:10px}
+
+/* 3. BUTTONS */
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:13px 24px;
+    border-radius:12px;
+    font-family:var(--font-head);
+    font-weight:700;
+    font-size:15px;
+    line-height:1.2;
+    border:1px solid transparent;
+    transition:transform .25s ease,box-shadow .25s ease,background .25s ease,border-color .25s ease,color .25s ease;
+}
+
+.btn:active{transform:translateY(0) scale(.98)}
+
+.btn-primary{
+    background:var(--grad);
+    color:#fff;
+    box-shadow:0 1px 2px rgba(16,43,85,.2),0 8px 20px rgba(23,105,210,.28);
+}
+.btn-primary:hover{
+    transform:translateY(-2px);
+    box-shadow:0 2px 4px rgba(16,43,85,.2),0 14px 28px rgba(23,105,210,.36);
+}
+
+.btn-outline{
+    border-color:var(--border);
+    color:var(--primary);
+    background:var(--white);
+    box-shadow:var(--shadow-sm);
+}
+.btn-outline:hover{
+    border-color:var(--secondary);
+    color:var(--secondary);
+    transform:translateY(-2px);
+    box-shadow:var(--shadow);
+}
+
+.btn-white{background:#fff;color:#102b55;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.24)}
+.btn-ghost-white{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.55)}
+.btn-ghost-white:hover{background:rgba(255,255,255,.16);border-color:#fff;transform:translateY(-2px)}
+
+/* 4. HEADER */
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:var(--header-bg);
+    -webkit-backdrop-filter:saturate(180%) blur(16px);
+    backdrop-filter:saturate(180%) blur(16px);
+    border-bottom:1px solid transparent;
+    transition:box-shadow .3s ease,border-color .3s ease,background .3s ease;
+}
+
+header.is-scrolled{
+    border-bottom-color:var(--border);
+    box-shadow:0 8px 28px rgba(16,43,85,.08);
+}
+
+.navbar{
+    height:76px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    transition:height .3s ease;
+}
+
+header.is-scrolled .navbar{height:68px}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:var(--font-head);
+    font-size:22px;
+    font-weight:800;
+    letter-spacing:-.03em;
+    color:var(--primary);
+    white-space:nowrap;
+}
+
+.logo-icon{
+    width:40px;
+    height:40px;
+    border-radius:10px;
+    object-fit:contain;
+    display:block;
+    flex-shrink:0;
+}
+
+.logo span{color:var(--primary)}
+.logo strong{color:var(--secondary)}
+
+.nav-links{display:flex;align-items:center;gap:6px}
+
+.nav-links a{
+    font-family:var(--font-head);
+    font-size:14px;
+    font-weight:600;
+    color:var(--text);
+    padding:8px 12px;
+    border-radius:10px;
+    border-bottom:none;
+    transition:color .2s ease,background .2s ease;
+}
+
+.nav-links a:hover{color:var(--secondary);background:var(--accent)}
+.nav-links a.active{color:var(--secondary);background:var(--accent)}
+
+.nav-actions{display:flex;align-items:center;gap:10px}
+.nav-actions .btn{padding:10px 18px;font-size:14px}
+
+.menu-toggle{
+    display:none;
+    width:42px;
+    height:42px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:var(--white);
+    color:var(--primary);
+    font-size:21px;
+    line-height:1;
+    box-shadow:var(--shadow-sm);
+}
+
+.theme-toggle{
+    width:42px;
+    height:42px;
+    display:grid;
+    place-items:center;
+    border:1px solid var(--border);
+    border-radius:50%;
+    background:var(--white);
+    color:var(--primary);
+    font-size:18px;
+    box-shadow:var(--shadow-sm);
+    transition:transform .3s ease,box-shadow .25s ease;
+}
+.theme-toggle:hover{transform:rotate(18deg);box-shadow:var(--shadow)}
+
+/* 5. HERO */
+.hero{
+    position:relative;
+    padding:88px 0 84px;
+    overflow:hidden;
+    background:
+        radial-gradient(880px 420px at 88% -8%,rgba(23,105,210,.13),transparent 62%),
+        radial-gradient(700px 380px at -6% 108%,rgba(47,140,255,.11),transparent 62%),
+        var(--light);
+}
+
+.hero-grid{
+    display:grid;
+    grid-template-columns:1fr 1.1fr;
+    align-items:center;
+    gap:56px;
+    position:relative;
+    z-index:1;
+}
+
+/* Text block with sliding background images (only behind the text) */
+.hero-content{
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    padding:44px 38px;
+    border-radius:24px;
+    border:1px solid var(--border);
+    box-shadow:var(--shadow-lg);
+}
+
+.hero-background{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    overflow:hidden;
+    pointer-events:none;
+    background:var(--accent);
+}
+
+.hero-slide{
+    position:absolute;
+    inset:0;
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    will-change:transform;
+    animation:heroSlide 10s infinite ease-in-out both;
+}
+
+/* Change .jpg to .png if your files are PNG */
+.hero-slide:first-child{background-image:url("hero1.jpg");animation-delay:0s}
+.hero-slide:nth-child(2){background-image:url("hero2.jpg");animation-delay:-5s}
+
+/* Enter from the left, hold, exit to the right. New image every 5 seconds. */
+@keyframes heroSlide{
+    0%{transform:translateX(-100%)}
+    8%{transform:translateX(0)}
+    50%{transform:translateX(0)}
+    58%{transform:translateX(100%)}
+    100%{transform:translateX(100%)}
+}
+
+/* Overlay: lower these alpha numbers to show the images more clearly */
+.hero-content::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:1;
+    pointer-events:none;
+    background:linear-gradient(135deg,rgba(255,255,255,.86) 0%,rgba(255,255,255,.7) 100%);
+}
+
+[data-theme="dark"] .hero-content::before{
+    background:linear-gradient(135deg,rgba(10,22,39,.86) 0%,rgba(10,22,39,.72) 100%);
+}
+
+.hero-content>*:not(.hero-background){position:relative;z-index:2}
+
+.hero-content h1{
+    font-size:clamp(36px,4.4vw,56px);
+    font-weight:800;
+    color:var(--primary);
+    line-height:1.08;
+    letter-spacing:-.04em;
+    margin-bottom:20px;
+}
+
+.hero-content h1 span{
+    color:var(--secondary);
+    background:var(--grad);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero-content>p{
+    font-size:17px;
+    line-height:1.7;
+    color:var(--dark);
+    max-width:520px;
+    margin-bottom:30px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:32px;
+}
+
+.hero-note{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:14px;
+    color:var(--dark);
+    font-weight:600;
+    padding-top:22px;
+    border-top:1px solid rgba(16,43,85,.12);
+}
+
+[data-theme="dark"] .hero-note{border-top-color:rgba(255,255,255,.14)}
+
+.hero-note-icon{font-size:22px}
+
+.hero-visual{position:relative;padding:10px 38px 28px 0}
+
+/* Dashboard mockup */
+.dashboard{
+    background:#fff;
+    color:#14233a;
+    padding:14px;
+    border-radius:22px;
+    box-shadow:var(--shadow-lg);
+    border:1px solid #e3e9f2;
+    transform:perspective(1400px) rotateY(-4deg) rotateX(1deg);
+    transition:transform .5s ease;
+}
+.dashboard:hover{transform:perspective(1400px) rotateY(-1deg) rotateX(0)}
+
+.dashboard-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:6px 8px 14px;
+    border-bottom:1px solid #e9eef6;
+}
+
+.dashboard-brand{font-family:var(--font-head);font-weight:800;color:#102b55;font-size:14px}
+.dashboard-layout{display:grid;grid-template-columns:128px 1fr;min-height:280px;margin-top:12px;gap:4px}
+.sidebar{background:#f4f7fc;padding:10px 8px;border-radius:14px}
+.sidebar-item{display:flex;gap:8px;padding:8px 9px;font-size:11px;color:#5d6e88;margin-bottom:3px;border-radius:8px;font-weight:600}
+.sidebar-item.active{background:#fff;color:#1769d2;font-weight:700;box-shadow:0 1px 3px rgba(16,43,85,.1)}
+.dashboard-main{padding:6px 10px 10px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.stat-card{padding:10px 9px;background:linear-gradient(180deg,#fafcff,#f1f6ff);border:1px solid #e3ebf7;border-radius:12px}
+.stat-card small{display:block;color:#5d6e88;font-size:10px;font-weight:600}
+.stat-card strong{display:block;font-family:var(--font-head);color:#102b55;font-size:17px;margin-top:3px}
+.dashboard-bottom{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}
+.chart-card,.activity-card{border:1px solid #e3ebf7;border-radius:14px;padding:12px;min-width:0}
+.chart-card h4,.activity-card h4{font-size:12px;color:#102b55;margin-bottom:10px}
+.chart{height:104px;width:100%}
+.chart svg{width:100%;height:100%}
+.activity{display:flex;gap:7px;align-items:center;font-size:10.5px;color:#5d6e88;padding:6px 0;border-bottom:1px solid #eff3f9}
+.activity:last-child{border-bottom:none}
+.activity span{color:#12a06a;font-size:9px}
+
+/* Phone mockup */
+.phone-mockup{
+    position:absolute;
+    width:158px;
+    right:-18px;
+    bottom:-22px;
+    background:#fff;
+    color:#14233a;
+    padding:26px 12px 12px;
+    border-radius:30px;
+    border:6px solid #0f2342;
+    box-shadow:var(--shadow-lg);
+}
+
+.phone-mockup::before{
+    content:"";
+    position:absolute;
+    top:7px;
+    left:50%;
+    width:44px;
+    height:6px;
+    border-radius:99px;
+    background:#0f2342;
+    transform:translateX(-50%);
+}
+
+.phone-mockup h4{font-size:12px;color:#102b55;margin-bottom:12px}
+.phone-result{background:#f1f6fd;padding:9px 10px;border-radius:10px;margin-bottom:8px;font-size:10.5px;color:#4b5d78;font-weight:600}
+.phone-result strong{display:block;color:#102b55;font-size:12px}
+
+/* 6. QUICK STRIP */
+.quick-strip{
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    background:var(--white);
+    padding:30px 0;
+}
+
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.quick-item{display:flex;align-items:center;gap:14px;padding:6px 22px;border-right:1px solid var(--border)}
+.quick-item:last-child{border:none}
+.quick-icon{
+    width:48px;height:48px;flex-shrink:0;
+    display:grid;place-items:center;
+    background:var(--accent);color:var(--secondary);
+    border:1px solid rgba(23,105,210,.14);
+    border-radius:14px;font-size:21px;
+}
+.quick-item h3{font-size:15px;font-weight:700;color:var(--primary)}
+.quick-item p{font-size:14px;color:var(--text);line-height:1.45}
+
+/* 7. ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about-content p{font-size:16px;color:var(--text);margin-bottom:16px;line-height:1.75}
+.about-content .btn{margin-top:10px}
+.about-visual{min-height:320px;display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+.about-illustration{
+    background:linear-gradient(145deg,#d9e8ff,#f1f7ff);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    display:grid;place-items:center;font-size:100px;
+    box-shadow:var(--shadow);
+}
+.why-card{border:1px solid var(--border);padding:24px;border-radius:var(--radius);background:var(--white);box-shadow:var(--shadow)}
+.why-card h3{color:var(--primary);font-size:18px;font-weight:800;margin-bottom:16px}
+.why-card ul{list-style:none}
+.why-card li{color:var(--text);font-size:14px;margin-bottom:12px;line-height:1.5}
+.why-card li::before{content:"✓";color:var(--success);font-weight:800;margin-right:10px}
+
+/* 8. FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.feature-card{
+    border:1px solid var(--border);
+    padding:26px 22px;
+    border-radius:var(--radius);
+    background:var(--white);
+    box-shadow:var(--shadow-sm);
+    transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
+}
+.feature-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:rgba(23,105,210,.35)}
+.feature-icon{
+    width:48px;height:48px;display:grid;place-items:center;
+    border-radius:14px;background:var(--accent);color:var(--secondary);
+    border:1px solid rgba(23,105,210,.14);
+    font-size:22px;margin-bottom:16px;
+    transition:transform .3s ease;
+}
+.feature-card:hover .feature-icon{transform:scale(1.08)}
+.feature-card h3{font-size:16px;font-weight:700;color:var(--primary);margin-bottom:8px}
+.feature-card p{font-size:14px;color:var(--text);line-height:1.6}
+
+/* 9. BETTERRESULTS */
+.results-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.results-content p{color:var(--text);font-size:16px;line-height:1.75;margin-bottom:16px}
+.results-points{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0 30px}
+.results-points div{font-size:15px;font-weight:600;color:var(--primary)}
+.results-points span{color:var(--success);font-weight:800;margin-right:8px}
+.results-card{
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:22px;
+    box-shadow:var(--shadow-lg);
+}
+.results-card h4{color:var(--primary);font-size:15px;margin-bottom:14px}
+.results-table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;overflow:hidden;border-radius:12px;border:1px solid var(--border)}
+.results-table th{background:var(--light);color:var(--primary);text-align:left;padding:11px 12px;font-family:var(--font-head);font-weight:700}
+.results-table td{padding:11px 12px;border-top:1px solid var(--border);color:var(--text)}
+.results-table td:first-child{color:var(--dark);font-weight:600}
+.grade{display:inline-block;background:var(--accent);color:var(--secondary);font-weight:800;padding:2px 10px;border-radius:99px}
+
+/* 10. HOW IT WORKS */
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step-card{
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:30px 28px;
+    box-shadow:var(--shadow-sm);
+    transition:transform .3s ease,box-shadow .3s ease;
+}
+.step-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.step-number{
+    width:44px;height:44px;display:grid;place-items:center;
+    background:var(--grad);color:#fff;border-radius:14px;
+    font-family:var(--font-head);font-weight:800;font-size:17px;
+    margin-bottom:18px;
+    box-shadow:0 8px 18px rgba(23,105,210,.3);
+}
+.step-card h3{color:var(--primary);font-size:18px;font-weight:800;margin-bottom:10px}
+.step-card p{font-size:15px;color:var(--text);margin-bottom:18px;line-height:1.65}
+.school-network{
+    background:var(--white);
+    border:1px solid var(--border);
+    padding:32px 26px;
+    margin-top:34px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:var(--shadow-sm);
+}
+.school-network h3{color:var(--primary);font-size:22px;font-weight:800;margin-bottom:6px}
+.school-network p{font-size:15px;color:var(--text)}
+.network-schools{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:24px}
+.network-school{
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:16px 26px;
+    min-width:170px;
+    background:var(--light);
+    transition:border-color .25s ease,transform .25s ease;
+}
+.network-school:hover{border-color:var(--secondary);transform:translateY(-3px)}
+.network-school strong{display:block;color:var(--primary);font-size:15px}
+.network-school small{color:var(--text);font-size:14px}
+
+/* 11. DEMO */
+.demo-grid{display:grid;grid-template-columns:1.6fr .8fr;gap:32px;align-items:center}
+.demo-window{
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:20px;
+    box-shadow:var(--shadow-lg);
+}
+.demo-tabs{display:flex;gap:6px;margin-bottom:18px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.demo-tabs::-webkit-scrollbar{display:none}
+.demo-tab{
+    border:none;
+    padding:9px 18px;
+    background:transparent;
+    color:var(--text);
+    white-space:nowrap;
+    font-family:var(--font-head);
+    font-size:14px;
+    font-weight:600;
+    border-radius:99px;
+    transition:background .2s ease,color .2s ease;
+}
+.demo-tab:hover{color:var(--secondary)}
+.demo-tab.active{background:var(--accent);color:var(--secondary);font-weight:700}
+.demo-content{display:grid;grid-template-columns:1.5fr .8fr;gap:20px}
+.demo-dashboard{background:var(--light);border:1px solid var(--border);border-radius:16px;padding:18px}
+.demo-dashboard h4{font-size:15px;color:var(--primary);margin-bottom:14px}
+.demo-statistics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.demo-statistics div{background:var(--white);padding:14px;border-radius:12px;border:1px solid var(--border);font-size:14px;color:var(--text)}
+.demo-statistics strong{display:block;font-family:var(--font-head);color:var(--primary);font-size:22px;margin-top:2px}
+.demo-activities{margin-top:14px;background:var(--white);border:1px solid var(--border);padding:14px;border-radius:12px}
+.demo-activities strong{font-size:14px;color:var(--primary)}
+.demo-activities p{font-size:14px;color:var(--text);margin-top:8px;line-height:1.8}
+.demo-description h3{color:var(--primary);font-size:22px;font-weight:800;margin-bottom:12px}
+.demo-description p{color:var(--text);font-size:15px;line-height:1.7;margin-bottom:22px}
+
+/* 12. ONLINE PRESENCE */
+.presence-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.presence-content p{color:var(--text);font-size:16px;line-height:1.75;margin-bottom:16px}
+.presence-points{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.presence-points div{font-size:15px;font-weight:600;color:var(--primary)}
+.presence-points span{color:var(--success);font-weight:800;margin-right:8px}
+.website-preview{
+    background:var(--white);
+    padding:16px;
+    border:1px solid var(--border);
+    border-radius:22px;
+    box-shadow:var(--shadow-lg);
+}
+.browser-bar{background:var(--light);border:1px solid var(--border);padding:10px 14px;border-radius:10px;font-size:14px;color:var(--text);margin-bottom:14px}
+.school-site{min-height:260px;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.school-site-header{padding:16px;background:var(--accent);color:var(--primary);font-family:var(--font-head);font-weight:700}
+.school-site-body{padding:28px 16px;text-align:center}
+.school-site-body h3{color:var(--primary);font-size:22px;font-weight:800}
+.school-site-body p{font-size:14px;color:var(--text)}
+.school-building{font-size:66px;margin:16px}
+
+/* 13. USERS */
+.users-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.user-card{
+    padding:32px 20px;
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    text-align:center;
+    background:var(--white);
+    box-shadow:var(--shadow-sm);
+    transition:transform .3s ease,box-shadow .3s ease;
+}
+.user-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.user-icon{
+    width:60px;height:60px;
+    background:var(--accent);color:var(--secondary);
+    border:1px solid rgba(23,105,210,.14);
+    display:grid;place-items:center;
+    margin:0 auto 16px;border-radius:18px;font-size:26px;
+}
+.user-card h3{color:var(--primary);font-size:16px;font-weight:700;margin-bottom:8px}
+.user-card p{color:var(--text);font-size:14px;line-height:1.6}
+.devices{
+    margin-top:30px;
+    padding:24px;
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    display:flex;justify-content:center;gap:56px;flex-wrap:wrap;text-align:center;
+    box-shadow:var(--shadow-sm);
+}
+.devices div{font-size:14px;font-weight:600;color:var(--primary)}
+.devices span{display:block;font-size:28px}
+
+/* 14. PRICING + FAQ */
+.pricing-layout{display:grid;grid-template-columns:1.3fr .9fr;gap:28px;align-items:start}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-top:14px}
+.price-card{
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:26px 18px;
+    position:relative;
+    box-shadow:var(--shadow-sm);
+    transition:transform .3s ease,box-shadow .3s ease;
+}
+.price-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.price-card.popular{
+    border:2px solid var(--secondary);
+    box-shadow:var(--shadow-lg);
+    transform:translateY(-10px);
+    background:linear-gradient(180deg,var(--accent) 0%,var(--white) 38%);
+}
+.price-card.popular:hover{transform:translateY(-14px)}
+.popular-label{
+    position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+    white-space:nowrap;
+    background:var(--grad);color:#fff;
+    font-family:var(--font-head);font-weight:700;font-size:14px;
+    padding:4px 14px;border-radius:99px;
+    box-shadow:0 6px 16px rgba(23,105,210,.35);
+}
+.price-card h3{color:var(--primary);font-size:20px;font-weight:800}
+.price-card>p{color:var(--text);font-size:14px;margin:4px 0 18px}
+.price-card ul{list-style:none;margin-bottom:22px}
+.price-card li{font-size:14px;color:var(--text);margin-bottom:11px;line-height:1.45}
+.price-card li::before{content:"✓";color:var(--success);margin-right:8px;font-weight:800}
+.price-card .btn{width:100%;font-size:14px;padding:12px}
+
+.faq-card{background:var(--white);padding:28px;border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow)}
+.faq-card h3{color:var(--primary);font-size:20px;font-weight:800;margin-bottom:12px}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-item:last-child{border-bottom:none}
+.faq-question{
+    width:100%;padding:16px 0;background:transparent;border:none;
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    color:var(--dark);text-align:left;font-family:var(--font-head);font-size:15px;font-weight:600;
+    transition:color .2s ease;
+}
+.faq-question:hover{color:var(--secondary)}
+.faq-question span{transition:transform .3s ease;color:var(--secondary);font-size:18px}
+.faq-answer{display:none;font-size:14px;color:var(--text);padding-bottom:16px;line-height:1.7}
+.faq-item.open .faq-answer{display:block}
+.faq-item.open .faq-question{color:var(--secondary)}
+.faq-item.open .faq-question span{transform:rotate(45deg)}
+
+/* 15. CTA */
+.cta{
+    position:relative;
+    overflow:hidden;
+    background:
+        radial-gradient(520px 260px at 90% 0%,rgba(255,255,255,.18),transparent 65%),
+        radial-gradient(420px 240px at 0% 100%,rgba(47,140,255,.5),transparent 65%),
+        linear-gradient(120deg,#0c2347,#1769d2);
+    border-radius:28px;
+    padding:56px 52px;
+    color:#fff;
+    display:flex;justify-content:space-between;align-items:center;gap:28px;
+    box-shadow:var(--shadow-lg);
+}
+.cta h2{font-size:clamp(24px,3vw,34px);font-weight:800;letter-spacing:-.03em;margin-bottom:10px}
+.cta p{font-size:16px;color:#dbe8fb}
+.cta-buttons{display:flex;gap:12px;flex-wrap:wrap}
+
+/* 16. CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr;gap:25px}
+.contact-info{max-width:700px}
+.contact-info h2{font-size:clamp(26px,3vw,36px)}
+.contact-info>p{font-size:16px;color:var(--text);margin-bottom:30px}
+.contact-method{
+    display:flex;align-items:center;gap:16px;
+    margin-bottom:14px;padding:16px 18px;
+    background:var(--white);border:1px solid var(--border);border-radius:16px;
+    box-shadow:var(--shadow-sm);
+    transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.contact-method:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:rgba(23,105,210,.35)}
+.contact-method-icon{
+    width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+    background:var(--accent);color:var(--secondary);
+    border:1px solid rgba(23,105,210,.14);font-size:21px;flex-shrink:0;
+}
+.contact-method h3{font-size:15px;font-weight:700;color:var(--primary)}
+.contact-method p,.contact-method a{font-size:15px;color:var(--text)}
+.contact-method a:hover{color:var(--secondary)}
+
+/* 17. FOOTER */
+footer{
+    background:
+        radial-gradient(700px 300px at 85% -20%,rgba(23,105,210,.28),transparent 65%),
+        #0a1b38;
+    color:#fff;
+    padding:72px 0 26px;
+}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px}
+.footer-brand .logo,
+.footer-brand .logo span,
+.footer-brand .logo strong{color:#fff}
+.footer-brand p{color:#a9b8d0;font-size:14px;margin-top:16px;max-width:290px;line-height:1.7}
+.footer-title{font-family:var(--font-head);font-size:15px;font-weight:700;margin-bottom:18px;color:#fff}
+.footer-links{list-style:none}
+.footer-links li{margin-bottom:12px}
+.footer-links a{color:#a9b8d0;font-size:14px;transition:color .2s ease,padding .2s ease}
+.footer-links a:hover{color:#fff;padding-left:4px}
+.footer-bottom{
+    padding-top:24px;
+    border-top:1px solid rgba(255,255,255,.12);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    color:#a9b8d0;font-size:14px;
+}
+.footer-bottom a{margin-left:18px;transition:color .2s ease}
+.footer-bottom a:hover{color:#fff}
+
+/* 18. ANNOUNCEMENT POPUP */
+.announcement-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(10,22,42,.66);
+    -webkit-backdrop-filter:blur(6px);
+    backdrop-filter:blur(6px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:18px;
+    z-index:99999;
+    opacity:0;
+    visibility:hidden;
+    transition:.35s ease;
+}
+
+.announcement-overlay.show{opacity:1;visibility:visible}
+
+.announcement-box{
+    background:#fff;
+    color:#14233a;
+    width:100%;
+    max-width:540px;
+    max-height:92vh;
+    overflow-y:auto;
+    padding:42px 34px;
+    border-radius:24px;
+    text-align:center;
+    box-shadow:0 30px 80px rgba(0,0,0,.28);
+    transform:translateY(25px) scale(.96);
+    transition:.35s ease;
+}
+
+.announcement-overlay.show .announcement-box{transform:translateY(0) scale(1)}
+.announcement-icon{width:84px;height:84px;margin:0 auto 22px;border-radius:50%;background:linear-gradient(145deg,#eaf3ff,#d7e8ff);border:3px solid #b9d7ff;display:grid;place-items:center;color:#1769d2;font-size:40px;font-weight:700}
+.announcement-label{display:inline-block;background:#eaf3ff;color:#1769d2;padding:7px 16px;border-radius:99px;font-family:var(--font-head);font-size:14px;font-weight:700;letter-spacing:.3px;margin-bottom:14px}
+.announcement-box h2{color:#102b55;font-size:30px;font-weight:800;line-height:1.25;letter-spacing:-.03em;margin-bottom:14px}
+.announcement-box p{color:#566884;font-size:16px;line-height:1.75;margin-bottom:14px}
+.announcement-box p strong{color:#1769d2}
+.announcement-buttons{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.announcement-btn{display:inline-flex;align-items:center;justify-content:center;min-width:160px;padding:13px 22px;border-radius:12px;font-family:var(--font-head);font-size:15px;font-weight:700;cursor:pointer;transition:.25s}
+.announcement-btn-primary{background:linear-gradient(135deg,#1769d2,#2f8cff);color:#fff;border:1px solid #1769d2;box-shadow:0 8px 20px rgba(23,105,210,.3)}
+.announcement-btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(23,105,210,.4)}
+.announcement-btn-outline{background:#fff;color:#102b55;border:1px solid #d7dfeb}
+.announcement-btn-outline:hover{background:#f1f5fa;border-color:#1769d2;color:#1769d2}
+.announcement-footer{margin-top:24px;font-size:14px;color:#6f7e95;line-height:1.7}
+
+/* 19. BACK TO TOP */
+.to-top{
+    position:fixed;right:20px;bottom:20px;
+    width:46px;height:46px;border-radius:50%;border:none;
+    background:var(--grad);color:#fff;font-size:20px;
+    box-shadow:0 10px 24px rgba(23,105,210,.4);
+    opacity:0;visibility:hidden;transform:translateY(8px);
+    transition:.3s;z-index:900;
+}
+.to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+.to-top:hover{transform:translateY(-3px)}
+
+/* 20. DARK MODE DETAILS */
+[data-theme="dark"] .about-illustration{background:linear-gradient(145deg,#1c3555,#243f65)}
+[data-theme="dark"] .quick-strip{background:var(--white)}
+[data-theme="dark"] .price-card.popular{background:linear-gradient(180deg,#1a3354 0%,var(--white) 40%)}
+[data-theme="dark"] .theme-toggle{color:#f5d76e}
+[data-theme="dark"] .btn-primary{color:#0b1a30}
+[data-theme="dark"] .step-number,
+[data-theme="dark"] .popular-label,
+[data-theme="dark"] .to-top{color:#0b1a30}
+
+/* 21. RESPONSIVE */
+@media(max-width:1100px){
+    .nav-links{gap:2px}
+    .nav-links a{padding:8px 9px}
+}
+
+@media(max-width:1000px){
+    .hero-grid{gap:32px}
+    .features-grid{grid-template-columns:repeat(3,1fr)}
+    .pricing-layout{grid-template-columns:1fr}
+    .price-card.popular{transform:none}
+    .price-card.popular:hover{transform:translateY(-4px)}
+    .users-grid{grid-template-columns:repeat(2,1fr)}
+    .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:900px){
+    .nav-links a{font-size:13.5px}
+}
+
+@media(max-width:768px){
+    .section{padding:68px 0}
+    .section-heading{margin-bottom:40px}
+    .navbar,header.is-scrolled .navbar{height:68px}
+    .logo{font-size:20px}
+    .menu-toggle{display:block}
+
+    .nav-links{
+        position:absolute;
+        top:100%;
+        left:0;
+        width:100%;
+        background:var(--white);
+        padding:10px 5% 18px;
+        display:none;
+        flex-direction:column;
+        align-items:stretch;
+        gap:0;
+        box-shadow:var(--shadow-lg);
+        border-top:1px solid var(--border);
+    }
+
+    .nav-links.show{display:flex}
+    .nav-links a{padding:14px 4px;border-radius:0;border-bottom:1px solid var(--border);font-size:15px}
+    .nav-links a:last-child{border-bottom:none}
+    .nav-links a:hover,.nav-links a.active{background:transparent}
+    .nav-actions .btn-outline{display:none}
+    .nav-actions .btn-primary{padding:10px 15px;font-size:14px}
+
+    .hero{padding:44px 0 56px}
+    .hero-grid,.about-grid,.demo-grid,.presence-grid,.results-grid{grid-template-columns:1fr;gap:36px}
+    .hero-content{padding:34px 26px;border-radius:22px}
+    .hero-visual{padding:10px 0 28px}
+    .dashboard{transform:none}
+    .dashboard:hover{transform:none}
+    .phone-mockup{right:-4px;width:132px}
+    .quick-grid{grid-template-columns:repeat(2,1fr);gap:22px 0}
+    .quick-item:nth-child(2){border-right:none}
+    .features-grid{grid-template-columns:repeat(2,1fr)}
+    .about-visual{min-height:240px}
+    .steps-grid{grid-template-columns:1fr}
+    .pricing-grid{grid-template-columns:1fr;gap:26px;padding-top:18px}
+    .cta{flex-direction:column;align-items:flex-start;padding:38px 26px;border-radius:24px}
+    .demo-window{padding:14px}
+    .devices{gap:34px}
+}
+
+@media(max-width:480px){
+    .logo{font-size:18px;gap:8px}
+    .logo-icon{width:36px;height:36px}
+    .theme-toggle,.menu-toggle{width:40px;height:40px}
+    .navbar{gap:8px}
+    .nav-actions{gap:8px}
+    .hero-content{padding:28px 20px}
+    .hero-content h1{font-size:34px}
+    .hero-content>p{font-size:15px}
+    .hero-buttons .btn{width:100%}
+    .dashboard{padding:10px;border-radius:18px}
+    .dashboard-layout{grid-template-columns:82px 1fr}
+    .sidebar-item{font-size:9.5px;padding:7px 6px;gap:5px}
+    .dashboard-main{padding:6px 4px}
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+    .stat-card strong{font-size:14px}
+    .dashboard-bottom{grid-template-columns:1fr}
+    .phone-mockup{display:none}
+    .quick-item{padding:4px 6px;gap:10px}
+    .quick-icon{width:40px;height:40px;font-size:18px;border-radius:12px}
+    .quick-item h3{font-size:14px}
+    .section-heading h2{font-size:27px}
+    .section-heading p{font-size:16px}
+    .features-grid{grid-template-columns:1fr 1fr;gap:12px}
+    .feature-card{padding:18px 14px}
+    .feature-card h3{font-size:15px}
+    .about-visual{grid-template-columns:1fr}
+    .about-illustration{min-height:170px}
+    .demo-content{grid-template-columns:1fr}
+    .users-grid{gap:12px}
+    .user-card{padding:22px 12px}
+    .presence-points,.results-points{grid-template-columns:1fr}
+    .results-card{padding:16px}
+    .results-table th,.results-table td{padding:9px 7px}
+    .faq-card{padding:20px}
+    .footer-grid{grid-template-columns:1fr 1fr;gap:32px 18px}
+    .footer-bottom{flex-direction:column}
+    .footer-bottom a{margin:0 14px 0 0}
+    .announcement-box{padding:32px 20px;border-radius:20px}
+    .announcement-icon{width:72px;height:72px;font-size:34px}
+    .announcement-box h2{font-size:24px}
+    .announcement-box p{font-size:15px}
+    .announcement-buttons{flex-direction:column;width:100%}
+    .announcement-btn{width:100%}
+}
+
+@media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none!important;animation:none!important}
+    .hero-slide:first-child{transform:translateX(0)}
+    .hero-slide:nth-child(2){display:none}
+}
+
+</style>
+</head>
+
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<!-- ANNOUNCEMENT POPUP -->
+<div class="announcement-overlay" id="announcementOverlay">
+    <div class="announcement-box" role="dialog" aria-modal="true" aria-labelledby="announcementTitle">
+        <div class="announcement-icon" aria-hidden="true">✓</div>
+        <span class="announcement-label">EXCITING NEWS FROM BETTERSCHOOL</span>
+        <h2 id="announcementTitle">Introducing BetterResults!</h2>
+        <p>
+            We are delighted to announce <strong>BetterResults</strong>, the
+            BetterSchool Results Processing System, designed to make result
+            processing simpler, faster and more convenient for teachers and schools.
+        </p>
+        <p>Manage students' scores, calculate results and prepare academic reports with ease.</p>
+        <div class="announcement-buttons">
+            <a href="Better-result.html" class="announcement-btn announcement-btn-primary">Go to BetterResults →</a>
+            <button type="button" class="announcement-btn announcement-btn-outline" id="closeAnnouncement">Close</button>
+        </div>
+        <div class="announcement-footer">Powered by BetterSchool<br>Smarter Schools. Brighter Futures.</div>
+    </div>
+</div>
+
+<!-- NAVIGATION -->
+<header>
+    <div class="container navbar">
+        <a href="#home" class="logo" aria-label="BetterSchool home">
+            <img src="11.jpg" alt="BetterSchool Logo" class="logo-icon">
+            <span>Better <strong>School</strong></span>
+        </a>
+
+        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#results">BetterResults</a>
+            <a href="#solutions">How It Works</a>
+            <a href="#schools">For Schools</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button
+                class="theme-toggle"
+                id="themeToggle"
+                type="button"
+                aria-label="Switch to dark mode"
+                title="Switch theme">🌙</button>
+
+            <a href="Better-result.html" class="btn btn-outline">BetterResults</a>
+            <a href="#contact" class="btn btn-primary">Get Started</a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+        </div>
+    </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="container hero-grid">
+
+        <div class="hero-content">
+
+            <!-- SLIDING BACKGROUND IMAGES (behind the text only) -->
+            <div class="hero-background" aria-hidden="true">
+                <div class="hero-slide"></div>
+                <div class="hero-slide"></div>
+            </div>
+
+            <span class="tag">A Smarter Way to Manage Schools</span>
+            <h1>One Platform to Manage <span>Your Entire School.</span></h1>
+            <p>
+                BetterSchool helps schools manage admissions, student records, results,
+                attendance, fees, communication and online learning from one connected
+                platform, with offline-friendly tools designed for schools with
+                unreliable internet.
+            </p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">Get Started →</a>
+                <a href="#demo" class="btn btn-outline">▶ See the Demo</a>
+            </div>
+            <div class="hero-note">
+                <span class="hero-note-icon" aria-hidden="true">👥</span>
+                Built for school owners, administrators, teachers, students and parents.
+            </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+            <div class="dashboard">
+                <div class="dashboard-top">
+                    <div class="dashboard-brand">🎓 BetterSchool</div>
+                    <span>🔔 &nbsp; 👤</span>
+                </div>
+                <div class="dashboard-layout">
+                    <aside class="sidebar">
+                        <div class="sidebar-item active">▦ Dashboard</div>
+                        <div class="sidebar-item">♙ Students</div>
+                        <div class="sidebar-item">▤ Admissions</div>
+                        <div class="sidebar-item">▧ Results</div>
+                        <div class="sidebar-item">◷ Attendance</div>
+                        <div class="sidebar-item">₦ Fees</div>
+                        <div class="sidebar-item">✉ Messages</div>
+                        <div class="sidebar-item">▣ Learning</div>
+                        <div class="sidebar-item">⚙ Settings</div>
+                    </aside>
+                    <div class="dashboard-main">
+                        <div class="stats-grid">
+                            <div class="stat-card"><small>Total Students</small><strong>1,248</strong></div>
+                            <div class="stat-card"><small>Total Teachers</small><strong>86</strong></div>
+                            <div class="stat-card"><small>Attendance</small><strong>96%</strong></div>
+                            <div class="stat-card"><small>Fees Collected</small><strong>₦2.4M</strong></div>
+                        </div>
+                        <div class="dashboard-bottom">
+                            <div class="chart-card">
+                                <h4>Student Performance</h4>
+                                <div class="chart">
+                                    <svg viewBox="0 0 300 110" preserveAspectRatio="none">
+                                        <path d="M0 90 L45 75 L85 80 L125 48 L165 62 L210 30 L255 40 L300 8" fill="none" stroke="#1769d2" stroke-width="3"/>
+                                        <path d="M0 90 L45 75 L85 80 L125 48 L165 62 L210 30 L255 40 L300 8 L300 110 L0 110 Z" fill="#eaf3ff" opacity=".7"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="activity-card">
+                                <h4>Recent Activities</h4>
+                                <div class="activity"><span>●</span> New student admission</div>
+                                <div class="activity"><span>●</span> Result published</div>
+                                <div class="activity"><span>●</span> Fee payment received</div>
+                                <div class="activity"><span>●</span> Parent message</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="phone-mockup">
+                <h4>🎓 BetterSchool</h4>
+                <div class="phone-result">Student Result<strong>Amina Ibrahim</strong>JSS 2</div>
+                <div class="phone-result">▣ View Result</div>
+                <div class="phone-result">▣ Fees</div>
+                <div class="phone-result">▣ Attendance</div>
+                <div class="phone-result">▣ Messages</div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- QUICK STRIP -->
+<section class="quick-strip" aria-label="Key capabilities">
+<div class="container quick-grid">
+    <div class="quick-item">
+        <div class="quick-icon" aria-hidden="true">📄</div>
+        <div><h3>Digital Records</h3><p>Student and staff management</p></div>
+    </div>
+    <div class="quick-item">
+        <div class="quick-icon" aria-hidden="true">📋</div>
+        <div><h3>Result Management</h3><p>Exams and performance</p></div>
+    </div>
+    <div class="quick-item">
+        <div class="quick-icon" aria-hidden="true">💳</div>
+        <div><h3>Fee Management</h3><p>Payments and financial reports</p></div>
+    </div>
+    <div class="quick-item">
+        <div class="quick-icon" aria-hidden="true">💬</div>
+        <div><h3>Communication</h3><p>Parents, teachers and students</p></div>
+    </div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+<div class="container about-grid">
+    <div class="about-content">
+        <span class="tag">About BetterSchool</span>
+        <h2>School Management Should Be Simpler.</h2>
+        <p>
+            Many schools still rely on manual processes and disconnected systems.
+            This leads to lost records, slow results, poor communication and
+            unnecessary stress for everyone.
+        </p>
+        <p>
+            BetterSchool brings your school operations together in one secure,
+            easy-to-use platform, so you can focus on what matters most:
+            quality education.
+        </p>
+        <a href="#features" class="btn btn-outline">Explore Features →</a>
+    </div>
+
+    <div class="about-visual">
+        <div class="about-illustration" aria-hidden="true">👨🏽‍💻</div>
+        <div class="why-card">
+            <h3>Why Choose BetterSchool?</h3>
+            <ul>
+                <li>All-in-one platform</li>
+                <li>School website and online presence</li>
+                <li>Offline-first and USSD support</li>
+                <li>Secure and reliable</li>
+                <li>Built for African schools</li>
+                <li>Easy to learn and use</li>
+            </ul>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- FEATURES -->
+<section class="section section-light" id="features">
+<div class="container">
+    <div class="section-heading">
+        <span class="tag">Our Features</span>
+        <h2>Everything Your School Needs.</h2>
+        <p>Everything you need to manage, organise and grow your school, all in one place.</p>
+    </div>
+
+    <div class="features-grid">
+        <div class="feature-card"><div class="feature-icon" aria-hidden="true">🏛</div><h3>School Administration</h3><p>Admissions, student records and staff management.</p></div>
+        <div class="feature-card"><div class="feature-icon" aria-hidden="true">🎓</div><h3>Academic Management</h3><p>Classes, subjects, timetables, results and reports.</p></div>
+        <div class="feature-card"><div class="feature-icon" aria-hidden="true">💰</div><h3>Finance Management</h3><p>Fees, payments, expenses and financial reports.</p></div>
+        <div class="feature-card"><div class="feature-icon" aria-hidden="true">🕒</div><h3>Attendance Management</h3><p>Track attendance, biometric and facial recognition.</p></div>
+        <div class="feature-card"><div class="feature-icon" aria-hidden="true">💬</div><h3>Communication</h3><p>Parent updates, messaging, notifications and alerts.</p></div>
+        <div class="feature-card"><div class="feature-icon" aria-hidden="true">🖥</div><h3>Online Learning</h3><p>LMS, assignments, live classes and digital resources.</p></div>
+        <div class="feature-card"><div class="feature-icon" aria-hidden="true">🌐</div><h3>Website Builder</h3><p>Create a professional school website with your own subdomain.</p></div>
+        <div class="feature-card"><div class="feature-icon" aria-hidden="true">📝</div><h3>Digital Examination</h3><p>CBT, quizzes, examinations and secure proctoring.</p></div>
+        <div class="feature-card"><div class="feature-icon" aria-hidden="true">🤖</div><h3>Artificial Intelligence</h3><p>Lesson plans, homework, exam support and more.</p></div>
+        <div class="feature-card"><div class="feature-icon" aria-hidden="true">📚</div><h3>Library Management</h3><p>Manage books, borrowing and library records.</p></div>
+        <div class="feature-card"><div class="feature-icon" aria-hidden="true">🚌</div><h3>Transport Management</h3><p>School buses, routes and transport records.</p></div>
+        <div class="feature-card"><div class="feature-icon" aria-hidden="true">⚙</div><h3>More Services</h3><p>Hostel, payroll, certificates and other school services.</p></div>
+    </div>
+</div>
+</section>
+
+<!-- BETTERRESULTS -->
+<section class="section" id="results">
+<div class="container results-grid">
+    <div class="results-content">
+        <span class="tag">New: BetterResults</span>
+        <h2>Process Results in Minutes, Not Days.</h2>
+        <p>
+            BetterResults is the BetterSchool Results Processing System. Teachers
+            enter scores, the system calculates totals, averages and positions, and
+            your school prints clean, professional report cards.
+        </p>
+        <div class="results-points">
+            <div><span>✓</span> Easy score entry</div>
+            <div><span>✓</span> Automatic calculations</div>
+            <div><span>✓</span> Grades and positions</div>
+            <div><span>✓</span> Printable report cards</div>
+        </div>
+        <a href="Better-result.html" class="btn btn-primary">Go to BetterResults →</a>
+    </div>
+
+    <div class="results-card" aria-hidden="true">
+        <h4>📋 JSS 2 · First Term Result Sheet</h4>
+        <table class="results-table">
+            <thead><tr><th>Subject</th><th>CA</th><th>Exam</th><th>Total</th><th>Grade</th></tr></thead>
+            <tbody>
+                <tr><td>Mathematics</td><td>28</td><td>56</td><td>84</td><td><span class="grade">A</span></td></tr>
+                <tr><td>English Language</td><td>25</td><td>51</td><td>76</td><td><span class="grade">A</span></td></tr>
+                <tr><td>Basic Science</td><td>22</td><td>45</td><td>67</td><td><span class="grade">B</span></td></tr>
+                <tr><td>Civic Education</td><td>24</td><td>48</td><td>72</td><td><span class="grade">A</span></td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section section-light" id="solutions">
+<div class="container">
+    <div class="section-heading">
+        <span class="tag">Getting Started</span>
+        <h2>How It Works</h2>
+        <p>Get your school online in three simple steps.</p>
+    </div>
+
+    <div class="steps-grid">
+        <div class="step-card">
+            <div class="step-number">1</div>
+            <h3>Register Your School</h3>
+            <p>Create your school account and provide the required information.</p>
+            <a href="#contact" class="btn btn-outline">Get Started</a>
+        </div>
+        <div class="step-card">
+            <div class="step-number">2</div>
+            <h3>Set Up Your School</h3>
+            <p>Configure your academic structure, users and the services you need.</p>
+        </div>
+        <div class="step-card">
+            <div class="step-number">3</div>
+            <h3>Start Managing Your School</h3>
+            <p>Begin managing your school activities through your BetterSchool platform.</p>
+        </div>
+    </div>
+
+    <div class="school-network">
+        <h3>One Platform. Multiple Schools.</h3>
+        <p>Every school gets its own account, portal and subdomain.</p>
+        <div class="network-schools">
+            <div class="network-school">🎓<strong>School A</strong><small>schoola.better.com.ng</small></div>
+            <div class="network-school">🎓<strong>School B</strong><small>schoolb.better.com.ng</small></div>
+            <div class="network-school">🎓<strong>School C</strong><small>schoolc.better.com.ng</small></div>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- DEMO -->
+<section class="section" id="demo">
+<div class="container">
+    <div class="section-heading">
+        <span class="tag">Explore BetterSchool</span>
+        <h2>See BetterSchool in Action</h2>
+        <p>Explore the platform through real-life school management scenarios.</p>
+    </div>
+
+    <div class="demo-grid">
+        <div class="demo-window">
+            <div class="demo-tabs" role="tablist" aria-label="Demo roles">
+                <button class="demo-tab active" role="tab" aria-selected="true" data-role="Admin">Admin</button>
+                <button class="demo-tab" role="tab" aria-selected="false" data-role="Teachers">Teachers</button>
+                <button class="demo-tab" role="tab" aria-selected="false" data-role="Students">Students</button>
+                <button class="demo-tab" role="tab" aria-selected="false" data-role="Parents">Parents</button>
+            </div>
+
+            <div class="demo-content" role="tabpanel" aria-live="polite">
+                <div class="demo-dashboard">
+                    <h4 id="demoHeading">🎓 BetterSchool Dashboard</h4>
+                    <div class="demo-statistics" id="demoStats"></div>
+                    <div class="demo-activities">
+                        <strong>Recent Activities</strong>
+                        <p id="demoActivities"></p>
+                    </div>
+                </div>
+
+                <div class="demo-description">
+                    <h3 id="demoTitle"></h3>
+                    <p id="demoText"></p>
+                    <a href="#contact" class="btn btn-primary">Try the Demo</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-description">
+            <h3>Everything Connected.</h3>
+            <p>
+                From school administrators to teachers, students and parents,
+                everyone gets access to the tools and information they need.
+            </p>
+            <a href="#contact" class="btn btn-outline">Request a Demonstration</a>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- ONLINE PRESENCE -->
+<section class="section section-light" id="schools">
+<div class="container presence-grid">
+    <div class="presence-content">
+        <span class="tag">Your School. Your Website.</span>
+        <h2>Give Your School Its Own Professional Online Presence.</h2>
+        <p>
+            Every subscribed school gets a unique web address and a professional
+            online presence to improve visibility and connect with parents.
+        </p>
+        <p>
+            No technical knowledge required. Simply provide your school
+            information, upload your logo and pictures, and customise your
+            school website.
+        </p>
+        <div class="presence-points">
+            <div><span>✓</span> Customisable design</div>
+            <div><span>✓</span> School information</div>
+            <div><span>✓</span> News and events</div>
+            <div><span>✓</span> Admission portal</div>
+            <div><span>✓</span> Unique subdomain</div>
+            <div><span>✓</span> Mobile-friendly website</div>
+        </div>
+    </div>
+
+    <div class="website-preview" aria-hidden="true">
+        <div class="browser-bar">● &nbsp; ● &nbsp; ● &nbsp; yourschool.better.com.ng</div>
+        <div class="school-site">
+            <div class="school-site-header">🎓 &nbsp; Bright Future Academy</div>
+            <div class="school-site-body">
+                <h3>Learn. Grow. Succeed.</h3>
+                <p>Building a brighter future through quality education.</p>
+                <div class="school-building">🏫</div>
+                <a href="#contact" class="btn btn-primary" tabindex="-1">Explore School</a>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- WHO IS IT FOR -->
+<section class="section">
+<div class="container">
+    <div class="section-heading">
+        <span class="tag">Who We Serve</span>
+        <h2>Who Is BetterSchool For?</h2>
+        <p>Designed for everyone in your school community.</p>
+    </div>
+
+    <div class="users-grid">
+        <div class="user-card"><div class="user-icon" aria-hidden="true">👨‍💼</div><h3>School Owners &amp; Administrators</h3><p>Monitor operations and make informed decisions.</p></div>
+        <div class="user-card"><div class="user-icon" aria-hidden="true">👨‍🏫</div><h3>Teachers</h3><p>Manage classes, attendance, assessments and results.</p></div>
+        <div class="user-card"><div class="user-icon" aria-hidden="true">👨‍👩‍👧</div><h3>Parents &amp; Guardians</h3><p>View results, receive updates and stay informed.</p></div>
+        <div class="user-card"><div class="user-icon" aria-hidden="true">👨‍🎓</div><h3>Students</h3><p>Access learning resources, assignments and results.</p></div>
+    </div>
+
+    <div class="devices">
+        <div><span aria-hidden="true">📱</span>Mobile</div>
+        <div><span aria-hidden="true">📲</span>Tablet</div>
+        <div><span aria-hidden="true">💻</span>Desktop</div>
+    </div>
+</div>
+</section>
+
+<!-- PRICING + FAQ -->
+<section class="section section-light" id="pricing">
+<div class="container">
+    <div class="section-heading">
+        <span class="tag">Simple &amp; Transparent</span>
+        <h2>Pricing That Fits Your School.</h2>
+        <p>Choose a plan that meets your school's needs.</p>
+    </div>
+
+    <div class="pricing-layout">
+        <div class="pricing-grid">
+            <div class="price-card">
+                <h3>Starter</h3>
+                <p>For small schools</p>
+                <ul>
+                    <li>Core features</li>
+                    <li>Student and staff records</li>
+                    <li>Basic reporting</li>
+                    <li>School support</li>
+                </ul>
+                <a href="#contact" class="btn btn-outline">Get Started</a>
+            </div>
+
+            <div class="price-card popular">
+                <span class="popular-label">Most Popular</span>
+                <h3>Growth</h3>
+                <p>For growing schools</p>
+                <ul>
+                    <li>All Starter features</li>
+                    <li>Advanced features</li>
+                    <li>Priority support</li>
+                    <li>More integrations</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary">Get Started</a>
+            </div>
+
+            <div class="price-card">
+                <h3>Custom</h3>
+                <p>For large schools</p>
+                <ul>
+                    <li>Tailored to your needs</li>
+                    <li>Dedicated support</li>
+                    <li>Advanced integrations</li>
+                    <li>Custom solutions</li>
+                </ul>
+                <a href="#contact" class="btn btn-outline">Request a Quote</a>
+            </div>
+        </div>
+
+        <div class="faq-card" id="faq">
+            <h3>Frequently Asked Questions</h3>
+
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">How does BetterSchool work?<span>＋</span></button>
+                <div class="faq-answer">BetterSchool brings your school's management activities into one connected digital platform.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">How can my school register?<span>＋</span></button>
+                <div class="faq-answer">Contact our team through WhatsApp or email and we will help you set up your school.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">What does the subscription include?<span>＋</span></button>
+                <div class="faq-answer">Your subscription provides access to the services included in your selected plan.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">Can we use only selected services?<span>＋</span></button>
+                <div class="faq-answer">Yes. Contact our team to discuss the services and configuration that best suit your school.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">Does it work with poor internet?<span>＋</span></button>
+                <div class="faq-answer">BetterSchool includes offline-friendly tools designed for schools with unreliable internet.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question" aria-expanded="false">Is it available on mobile phones?<span>＋</span></button>
+                <div class="faq-answer">Yes. BetterSchool is designed to work across mobile phones, tablets and computers.</div>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+<div class="container">
+    <div class="cta">
+        <div>
+            <h2>Ready to Simplify Your School Management?</h2>
+            <p>Join schools already moving towards a smarter, more connected future.</p>
+        </div>
+        <div class="cta-buttons">
+            <a href="#contact" class="btn btn-white">Get Started →</a>
+            <a href="#contact" class="btn btn-ghost-white">Book a Demo</a>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="section section-light" id="contact">
+<div class="container contact-grid">
+
+    <div class="contact-info">
+        <span class="tag">Get In Touch</span>
+        <h2>Let's Talk About Your School.</h2>
+        <p>Contact our team directly. We are ready to help you get started.</p>
+
+        <div class="contact-method">
+            <div class="contact-method-icon" aria-hidden="true">💬</div>
+            <div>
+                <h3>WhatsApp</h3>
+                <a href="https://wa.me/2349077071256" target="_blank" rel="noopener">+234 907 707 1256</a>
+            </div>
+        </div>
+
+        <div class="contact-method">
+            <div class="contact-method-icon" aria-hidden="true">✉</div>
+            <div>
+                <h3>Email</h3>
+                <a href="mailto:support@betterschool.ng">support@betterschool.ng</a>
+            </div>
+        </div>
+
+        <div class="contact-method">
+            <div class="contact-method-icon" aria-hidden="true">🌐</div>
+            <div>
+                <h3>Website</h3>
+                <p>www.better.com.ng</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="#home" class="logo" aria-label="BetterSchool home">
+                <img src="11.jpg" alt="BetterSchool Logo" class="logo-icon">
+                <span>Better <strong>School</strong></span>
+            </a>
+            <p>Smarter schools. Brighter futures. Connecting school communities through simple and innovative technology.</p>
+        </div>
+
+        <div>
+            <h4 class="footer-title">Company</h4>
+            <ul class="footer-links">
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#schools">For Schools</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4 class="footer-title">Solutions</h4>
+            <ul class="footer-links">
+                <li><a href="#features">School Management</a></li>
+                <li><a href="Better-result.html">BetterResults</a></li>
+                <li><a href="#features">Online Learning</a></li>
+                <li><a href="#schools">Website Builder</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4 class="footer-title">Support</h4>
+            <ul class="footer-links">
+                <li><a href="#faq">FAQs</a></li>
+                <li><a href="#contact">Contact Support</a></li>
+                <li><a href="#contact">Book a Demo</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© <span id="year">2026</span> BetterSchool. All rights reserved.</p>
+        <div>
+            <a href="#contact">Privacy Policy</a>
+            <a href="#contact">Terms of Service</a>
+            <a href="#contact">Help Center</a>
+        </div>
+    </div>
+</div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* ---------- DARK / LIGHT MODE ---------- */
+    const themeToggle = document.getElementById("themeToggle");
+    const root = document.documentElement;
+
+    function applyTheme(theme){
+        root.setAttribute("data-theme", theme);
+
+        if(theme === "dark"){
+            themeToggle.textContent = "☀️";
+            themeToggle.setAttribute("aria-label", "Switch to light mode");
+            themeToggle.setAttribute("title", "Switch to light mode");
+        }else{
+            themeToggle.textContent = "🌙";
+            themeToggle.setAttribute("aria-label", "Switch to dark mode");
+            themeToggle.setAttribute("title", "Switch to dark mode");
+        }
+    }
+
+    let savedTheme = "light";
+
+    try{
+        savedTheme = localStorage.getItem("betterschool_theme") || "light";
+    }catch(e){}
+
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener("click", function(){
+        const currentTheme = root.getAttribute("data-theme");
+        const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+        applyTheme(newTheme);
+
+        try{
+            localStorage.setItem("betterschool_theme", newTheme);
+        }catch(e){}
+    });
+
+
+    /* ---------- ANNOUNCEMENT POPUP (once per visit) ---------- */
+    const overlay = document.getElementById("announcementOverlay");
+    const closeBtn = document.getElementById("closeAnnouncement");
+
+    let seen = false;
+
+    try{
+        seen = sessionStorage.getItem("bs_announcement") === "1";
+    }catch(e){}
+
+    function hideAnnouncement(){
+        overlay.classList.remove("show");
+
+        try{
+            sessionStorage.setItem("bs_announcement", "1");
+        }catch(e){}
+    }
+
+    if(!seen){
+        setTimeout(function(){
+            overlay.classList.add("show");
+            closeBtn.focus();
+        },1200);
+    }
+
+    closeBtn.addEventListener("click",hideAnnouncement);
+
+    overlay.addEventListener("click",function(e){
+        if(e.target === overlay) hideAnnouncement();
+    });
+
+    document.addEventListener("keydown",function(e){
+        if(e.key === "Escape" && overlay.classList.contains("show")){
+            hideAnnouncement();
+        }
+    });
+
+
+    /* ---------- MOBILE NAVIGATION ---------- */
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    function closeMenu(){
+        navLinks.classList.remove("show");
+        menuToggle.textContent = "☰";
+        menuToggle.setAttribute("aria-expanded","false");
+    }
+
+    menuToggle.addEventListener("click",function(){
+        const isOpen = navLinks.classList.toggle("show");
+
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+        menuToggle.setAttribute("aria-expanded",isOpen);
+    });
+
+    navLinks.querySelectorAll("a").forEach(function(link){
+        link.addEventListener("click",closeMenu);
+    });
+
+
+    /* ---------- ACTIVE NAV LINK ON SCROLL ---------- */
+    const navAnchors = Array.from(
+        navLinks.querySelectorAll('a[href^="#"]')
+    );
+
+    const sections = navAnchors
+        .map(function(a){
+            return document.querySelector(a.getAttribute("href"));
+        })
+        .filter(Boolean);
+
+    function updateActiveNav(){
+        const y = window.scrollY + 120;
+        let current = null;
+
+        sections.forEach(function(section){
+            if(section.offsetTop <= y){
+                current = section.id;
+            }
+        });
+
+        navAnchors.forEach(function(a){
+            a.classList.toggle(
+                "active",
+                a.getAttribute("href") === "#" + current
+            );
+        });
+    }
+
+
+    /* ---------- BACK TO TOP ---------- */
+    const toTop = document.getElementById("toTop");
+
+    toTop.addEventListener("click",function(){
+        window.scrollTo({top:0,behavior:"smooth"});
+    });
+
+    const siteHeader = document.querySelector("header");
+
+    function updateHeader(){
+        siteHeader.classList.toggle("is-scrolled",window.scrollY > 8);
+    }
+
+    window.addEventListener("scroll",function(){
+        toTop.classList.toggle("show",window.scrollY > 600);
+        updateActiveNav();
+        updateHeader();
+    },{passive:true});
+
+    updateActiveNav();
+    updateHeader();
+
+
+    /* ---------- FAQ ACCORDION ---------- */
+    document.querySelectorAll(".faq-question").forEach(function(button){
+
+        button.addEventListener("click",function(){
+
+            const item = this.parentElement;
+            const willOpen = !item.classList.contains("open");
+
+            document.querySelectorAll(".faq-item").forEach(function(i){
+                i.classList.remove("open");
+
+                i.querySelector(".faq-question").setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+            });
+
+            if(willOpen){
+                item.classList.add("open");
+                this.setAttribute("aria-expanded","true");
+            }
+        });
+    });
+
+
+    /* ---------- DEMO TABS ---------- */
+    const demoData = {
+
+        Admin:{
+            heading:"🎓 BetterSchool Dashboard",
+            title:"School Administrator Dashboard",
+            text:"Get a complete overview of your school's activities, manage users, track performance and more.",
+            stats:[
+                ["Total Students","1,248"],
+                ["Total Teachers","86"],
+                ["Attendance","96%"],
+                ["Fees Collected","₦2.4M"]
+            ],
+            activities:[
+                "New student admission",
+                "Examination result published",
+                "Payment received",
+                "Parent notification sent"
+            ]
+        },
+
+        Teachers:{
+            heading:"🎓 Teacher Dashboard",
+            title:"Teacher Dashboard",
+            text:"Manage your classes, record attendance, enter scores and prepare results with ease.",
+            stats:[
+                ["My Classes","5"],
+                ["My Students","182"],
+                ["Attendance Today","94%"],
+                ["Scores Pending","12"]
+            ],
+            activities:[
+                "Attendance recorded for JSS 2A",
+                "Scores entered for Mathematics",
+                "Assignment created",
+                "Result sheet submitted"
+            ]
+        },
+
+        Students:{
+            heading:"🎓 Student Portal",
+            title:"Student Portal",
+            text:"Access learning resources, assignments, timetables and results from any device.",
+            stats:[
+                ["Subjects","12"],
+                ["Assignments Due","3"],
+                ["Attendance","98%"],
+                ["Average Score","78%"]
+            ],
+            activities:[
+                "New assignment posted",
+                "Timetable updated",
+                "Result published",
+                "Learning material uploaded"
+            ]
+        },
+
+        Parents:{
+            heading:"🎓 Parent Portal",
+            title:"Parent Portal",
+            text:"View results, fees and attendance, and receive updates about your child's progress.",
+            stats:[
+                ["Children","2"],
+                ["Attendance","97%"],
+                ["Fees Balance","₦0"],
+                ["New Messages","4"]
+            ],
+            activities:[
+                "Result is now available",
+                "Fee payment confirmed",
+                "School event notice received",
+                "Message from class teacher"
+            ]
+        }
+    };
+
+    const tabs = document.querySelectorAll(".demo-tab");
+
+    function renderDemo(role){
+
+        const d = demoData[role];
+
+        document.getElementById("demoHeading").textContent = d.heading;
+        document.getElementById("demoTitle").textContent = d.title;
+        document.getElementById("demoText").textContent = d.text;
+
+        document.getElementById("demoStats").innerHTML =
+            d.stats.map(function(s){
+                return "<div>" + s[0] + "<strong>" + s[1] + "</strong></div>";
+            }).join("");
+
+        document.getElementById("demoActivities").innerHTML =
+            d.activities.map(function(a){
+                return "✓ " + a;
+            }).join("<br>");
+    }
+
+    tabs.forEach(function(tab){
+
+        tab.addEventListener("click",function(){
+
+            tabs.forEach(function(t){
+                t.classList.remove("active");
+                t.setAttribute("aria-selected","false");
+            });
+
+            this.classList.add("active");
+            this.setAttribute("aria-selected","true");
+
+            renderDemo(this.dataset.role);
+        });
+    });
+
+    renderDemo("Admin");
+
+
+    /* ---------- FOOTER YEAR ---------- */
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+});
+</script>
+
+</body>
+</html>

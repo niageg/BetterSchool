@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marks Entry | BetterResults</title>
+    <link rel="stylesheet" href="mark-entry.css">
+</head>
+<body>
+
+<header class="topbar">
+
+    <a href="teacher-dashboard.html" class="brand">
+        <img src="11.jpg" alt="BetterResults logo" class="brand-logo">
+        <div>
+            <strong>BetterResults</strong>
+            <small>Simple Result Processing</small>
+        </div>
+    </a>
+
+    <div class="header-actions">
+
+        <button type="button" class="icon-btn" id="notificationBtn" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.7 21a2 2 0 0 1-3.4 0"/>
+            </svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="profileBtn" aria-label="Profile">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+            </svg>
+        </button>
+
+    </div>
+
+</header>
+
+<nav class="subnav">
+    <a href="Better-result.html" class="dashboard-link">← Dashboard</a>
+</nav>
+
+<main class="container">
+
+<!-- ENTRY METHOD -->
+<section id="methodScreen">
+
+    <h2>How would you like to enter marks?</h2>
+    <p class="section-description">Select your preferred method.</p>
+
+    <div class="method-grid">
+
+        <button type="button" class="method-card" id="individualMethod">
+            <span class="method-icon">👤</span>
+            <strong>Individual Entry</strong>
+            <p>Enter marks for one student at a time.</p>
+            <span class="method-action">Enter Individually →</span>
+        </button>
+
+        <button type="button" class="method-card" id="bookMethod">
+            <span class="method-icon">📊</span>
+            <strong>Bulk Entry</strong>
+            <p>Enter marks for all students in one class.</p>
+            <span class="method-action">Open Marks Book →</span>
+        </button>
+
+    </div>
+
+</section>
+
+<!-- INDIVIDUAL ENTRY -->
+<section id="individualScreen" hidden>
+
+    <button type="button" class="text-back" id="backFromIndividual">
+        ← Choose another method
+    </button>
+
+    <div class="section-title">
+        <div>
+            <h2>Individual Student Entry</h2>
+            <p>Enter marks for one student at a time.</p>
+        </div>
+        <span class="mode-badge">Individual</span>
+    </div>
+
+    <div class="form-card">
+
+        <div class="form-group">
+            <label for="studentSearch">Select Student</label>
+
+            <input type="search" id="studentSearch" placeholder="Search student name or admission number..." autocomplete="off">
+
+            <div id="studentSuggestions" class="suggestions" hidden></div>
+
+            <div id="studentSelected" class="selected-box" hidden>
+                <div class="avatar" id="studentAvatar">S</div>
+                <div>
+                    <strong id="studentName"></strong>
+                    <small id="studentAdmission"></small>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="individualSubject">Select Subject</label>
+            <select id="individualSubject">
+                <option value="">Choose a subject</option>
+            </select>
+        </div>
+
+        <div id="individualAssessment" hidden>
+
+            <div class="subheading">
+                <h3>Assessment Marks</h3>
+                <p>Enter the student's scores below.</p>
+            </div>
+
+            <div id="individualFields" class="assessment-grid"></div>
+
+            <div id="individualMessage" class="message" aria-live="polite"></div>
+
+            <div class="action-buttons">
+                <button type="button" class="button-secondary" id="saveIndividual">Save</button>
+                <button type="button" class="button-primary" id="saveNext">Save &amp; Next Student →</button>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- BULK / EXCEL-LIKE ENTRY -->
+<section id="bookScreen" hidden>
+
+    <button type="button" class="text-back" id="backFromBook">
+        ← Choose another method
+    </button>
+
+    <div class="section-title">
+        <div>
+            <h2>Bulk Entry</h2>
+            <p>Enter marks for all students using one spreadsheet.</p>
+        </div>
+        <span class="mode-badge">Bulk Entry</span>
+    </div>
+
+    <div class="form-card">
+
+        <div class="form-group">
+            <label for="bookSubject">Select Subject</label>
+            <select id="bookSubject">
+                <option value="">Choose a subject</option>
+            </select>
+        </div>
+
+        <div id="bookWorkspace" hidden>
+
+            <div class="book-summary">
+                <div><small>Total Students</small><strong id="bookStudentCount">0</strong></div>
+                <div><small>Completed</small><strong id="bookCompleted">0</strong></div>
+                <div><small>Remaining</small><strong id="bookRemaining">0</strong></div>
+            </div>
+
+            <div class="progress-track">
+                <div id="bookProgress"></div>
+            </div>
+
+            <div class="table-heading">
+                <div>
+                    <h3>Students Marks Spreadsheet</h3>
+                    <p>Enter each student's marks in the appropriate columns.</p>
+                </div>
+            </div>
+
+            <div id="marksBookContainer" class="marks-book-container"></div>
+
+            <div id="bookMessage" class="message" aria-live="polite"></div>
+
+            <div class="action-buttons">
+                <button type="button" class="button-primary" id="saveAll">Save All Marks</button>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    © 2026 BetterResults. A BetterSchool Solution.
+</footer>
+
+<script src="mark-entry.js"></script>
+</body>
+</html>
